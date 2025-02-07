@@ -10,21 +10,21 @@ editor: visual
 
 ## Research Topic 1
 
-We are interested in exploring whether there are differences in standardized testing based on students' socioeconomic status and/or gender. As current college students, we recently went through the college admissions process where we had to take standardized tests like the SAT and ACT. We have heard that students from higher-income backgrounds score higher on average because of access to tutoring and more support, but we are interested in seeing if this claim is actually true for students. Additionally, past research has shown that gender differences do exist in standardized testing, where girls score higher on the reading sections and boys score higher on the math and science sections. What are the reasons for these differences? The potential audience who might be most interested in this are college administrators or secondary education leadership. 
+We are interested in exploring whether there are differences in standardized testing based on students' socioeconomic status and/or gender. As current college students, we recently went through the college admissions process where we had to take standardized tests like the SAT and ACT. We have heard that students from higher-income backgrounds score higher on average because of access to tutoring and more support, but we are interested in seeing if this claim is actually true for students. Additionally, past research has shown that gender differences do exist in standardized testing, where girls score higher on the reading sections and boys score higher on the math and science sections. What are the reasons for these differences? The potential audience who might be most interested in this are college administrators or secondary education leadership.
 
-Potential research questions are: How does socioeconomic status influence standardized test performance across different school districts? What role do external factors (access to tutoring, test preparation resources, technology) play in shaping test outcomes among students from various socioeconomic status backgrounds? How effective are current policies in mitigating the impact of socioeconomic disparities on standardized test scores?  
+Potential research questions are: How does socioeconomic status influence standardized test performance across different school districts? What role do external factors (access to tutoring, test preparation resources, technology) play in shaping test outcomes among students from various socioeconomic status backgrounds? How effective are current policies in mitigating the impact of socioeconomic disparities on standardized test scores?
 
-Ideally, our data would include both qualitative variables (ex. gender, socioeconomic status) and quantiative variables (ex. standardized test scores, grades). We could find this data in national and state-level standardized test score database (ex: SAT, ACT, NAEP). We could find socioeconomic status data from the U.S Census Buraeu or National Center for Education Statistics (NCES). Additionally, we could find school funding and expenditure reports and surveys or case studies on student access to educational resources. 
+Ideally, our data would include both qualitative variables (ex. gender, socioeconomic status) and quantiative variables (ex. standardized test scores, grades). We could find this data in national and state-level standardized test score database (ex: SAT, ACT, NAEP). We could find socioeconomic status data from the U.S Census Buraeu or National Center for Education Statistics (NCES). Additionally, we could find school funding and expenditure reports and surveys or case studies on student access to educational resources.
 
 \pagebreak
 
 ## Research Topic 2
 
-A brief description of the topic
-A statement about your motivation for investigating this topic
-The potential audience(s), i.e., who might be most interested in this research?
-Two or three potential research questions you could analyze about this topic. (Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)
-Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)
+This topic would be about social media and opinions expressed in social or perceptions of social media. We think this topic is especially important because apps like TikTok have become very important in people’s lives, but they are also controversial. People have based many of their opinions on social media content, and they often spend hours of their day on social media apps. Potential audiences may be social media company employees and people who read the news.
+
+A few potential questions could be: How does social media usage affect mental health in youth? How does social media usage affect political opinion.
+
+Datasets I might use could be found on Kaggle. One example dataset is “Social Media and Mental Health,” which details who uses which types of social and media and for how long. We could also look for other datasets on Kaggle that show people’s usage of social media and their mental health status or political opinions.
 
 \pagebreak
 
@@ -45,10 +45,9 @@ Ideas about the type of data you might use to answer this question or potential 
 4.  Two or three potential research questions you could analyze about this topic. *(Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)*
 
     a\. Is there a correlation between the frequency extreme weather alerts and the average education level of different states across the United States?
-    b. How does the level of CO2 emissions change across the world in terms of different levels of GDP in different countries?
+
+    b.  How does the level of CO2 emissions change across the world in terms of different levels of GDP in different countries?
 
 5.  Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (*Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)*
 
     The type of data for this research definitely be a combination of quantitative and qualitative data. For the environmental data, this would be more likely to be quantitative (e.g. number of hurricanes, percentage of CO2 in atmosphere, etc). For the social aspects, the data sets are more likely to be both (e.g. income levels would be quantitative, but education levels could be qualitative). Potential places to get these datasets would be from the United Nations.
-
-
