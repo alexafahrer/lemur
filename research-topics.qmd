@@ -17,3 +17,24 @@ editor: visual
 \pagebreak
 
 ## Research Topic 3
+
+1.  A brief description of the topic
+
+    Environmental disasters and/or metrics in comparison to income/education level of a specific geographical area of interest
+
+2.  A statement about your motivation for investigating this topic
+
+    We are motivated to investigate this topic because we have interest in seeing if there are potential correlations between poverty levels and the frequency or severity of environmental damage.
+
+3.  The potential audience(s), i.e., who might be most interested in this research?
+
+    People who are most interested in environmental justice, social issues, and/or social inequity would tune into this research. Additionally, those who are residing in the chosen geographical area would be a stakeholder in this issue.
+
+4.  Two or three potential research questions you could analyze about this topic. *(Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)*
+
+    a\. Is there a correlation between the frequency extreme weather alerts and the average education level of different states across the United States?
+    b. How does the level of CO2 emissions change across the world in terms of different levels of GDP in different countries?
+
+5.  Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (*Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)*
+
+    The type of data for this research definitely be a combination of quantitative and qualitative data. For the environmental data, this would be more likely to be quantitative (e.g. number of hurricanes, percentage of CO2 in atmosphere, etc). For the social aspects, the data sets are more likely to be both (e.g. income levels would be quantitative, but education levels could be qualitative). Potential places to get these datasets would be from the United Nations.
