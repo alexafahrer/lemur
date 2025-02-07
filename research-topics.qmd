@@ -10,11 +10,11 @@ editor: visual
 
 ## Research Topic 1
 
-A brief description of the topic
-A statement about your motivation for investigating this topic
-The potential audience(s), i.e., who might be most interested in this research?
-Two or three potential research questions you could analyze about this topic. (Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)
-Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)
+We are interested in exploring whether there are differences in standardized testing based on students' socioeconomic status and/or gender. As current college students, we recently went through the college admissions process where we had to take standardized tests like the SAT and ACT. We have heard that students from higher-income backgrounds score higher on average because of access to tutoring and more support, but we are interested in seeing if this claim is actually true for students. Additionally, past research has shown that gender differences do exist in standardized testing, where girls score higher on the reading sections and boys score higher on the math and science sections. What are the reasons for these differences? The potential audience who might be most interested in this are college administrators or secondary education leadership. 
+
+Potential research questions are: How does socioeconomic status influence standardized test performance across different school districts? What role do external factors (access to tutoring, test preparation resources, technology) play in shaping test outcomes among students from various socioeconomic status backgrounds? How effective are current policies in mitigating the impact of socioeconomic disparities on standardized test scores?  
+
+Ideally, our data would include both qualitative variables (ex. gender, socioeconomic status) and quantiative variables (ex. standardized test scores, grades). We could find this data in national and state-level standardized test score database (ex: SAT, ACT, NAEP). We could find socioeconomic status data from the U.S Census Buraeu or National Center for Education Statistics (NCES). Additionally, we could find school funding and expenditure reports and surveys or case studies on student access to educational resources. 
 
 \pagebreak
 
