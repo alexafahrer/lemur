@@ -10,10 +10,28 @@ editor: visual
 
 ## Research Topic 1
 
+A brief description of the topic
+A statement about your motivation for investigating this topic
+The potential audience(s), i.e., who might be most interested in this research?
+Two or three potential research questions you could analyze about this topic. (Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)
+Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)
+
 \pagebreak
 
 ## Research Topic 2
 
+A brief description of the topic
+A statement about your motivation for investigating this topic
+The potential audience(s), i.e., who might be most interested in this research?
+Two or three potential research questions you could analyze about this topic. (Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)
+Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)
+
 \pagebreak
 
 ## Research Topic 3
+
+A brief description of the topic
+A statement about your motivation for investigating this topic
+The potential audience(s), i.e., who might be most interested in this research?
+Two or three potential research questions you could analyze about this topic. (Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)
+Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)
