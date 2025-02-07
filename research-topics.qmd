@@ -1,6 +1,6 @@
 ---
 title: "Research Topics"
-author: "Team name - Team member 1, Team member 2, Team member 3, Team member 4"
+author: "Beta Hats - Grace Rendino, Irene Biju, Alexa Fahrer, Christina Zhang"
 format: pdf
 execute: 
   warning: false
