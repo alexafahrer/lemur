@@ -1,6 +1,6 @@
 ---
 title: "Research Topics"
-author: "Team name - Team member 1, Team member 2, Team member 3, Team member 4"
+author: "Beta Hats - Grace Rendino, Irene Biju, Alexa Fahrer, Christina Zhang"
 format: pdf
 execute: 
   warning: false
@@ -10,9 +10,21 @@ editor: visual
 
 ## Research Topic 1
 
+A brief description of the topic
+A statement about your motivation for investigating this topic
+The potential audience(s), i.e., who might be most interested in this research?
+Two or three potential research questions you could analyze about this topic. (Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)
+Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)
+
 \pagebreak
 
 ## Research Topic 2
+
+A brief description of the topic
+A statement about your motivation for investigating this topic
+The potential audience(s), i.e., who might be most interested in this research?
+Two or three potential research questions you could analyze about this topic. (Note: These are draft questions at this point. You will finalize the questions in the next stage of the project.)
+Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)
 
 \pagebreak
 
@@ -38,3 +50,5 @@ editor: visual
 5.  Ideas about the type of data you might use to answer this question or potential data sets you’re interested in using. (*Note: The goal is to generate ideas at this point, so it is fine if you have not identified any particular data sets at this point.)*
 
     The type of data for this research definitely be a combination of quantitative and qualitative data. For the environmental data, this would be more likely to be quantitative (e.g. number of hurricanes, percentage of CO2 in atmosphere, etc). For the social aspects, the data sets are more likely to be both (e.g. income levels would be quantitative, but education levels could be qualitative). Potential places to get these datasets would be from the United Nations.
+
+
