@@ -1,6 +1,6 @@
 ---
 title: "Project Proposal"
-author: "Team name - Team member 1, Team member 2, Team member 3, Team member 4"
+author: "Beta Hats - Grace Rendino, Irene Biju, Alexa Fahrer, Christina Zhang"
 format: pdf
 execute: 
   warning: false
@@ -10,28 +10,109 @@ editor: visual
 
 ```{r}
 #| label: load-pkg-data
+#| message: FALSE
 library(tidyverse)
 library(tidymodels)
 # add other packages as needed
 
-# add code to load data
+lemurs <- read_csv("data/lemur_data.csv")
+
+lemurs_filtered <- lemurs |>
+  group_by(dlc_id) |>
+  filter(weight_g == max(weight_g)) |>
+  ungroup()
 ```
 
 ## Introduction
 
-...
+An introduction to the subject matter you’re investigating (citing any relevant literature)
+
+Statement of a well-developed research question.
+
+The motivation for your research question and why it is important
+
+Your team’s hypotheses regarding the research question (This is a narrative about what you think regarding the research question, not formal statistical hypotheses.)
 
 ## Data description
 
-...
+The source of the data set
+
+A description of when and how the data were originally collected (by the original data curator, not necessarily how you found the data)
+
+A description of the observations and general characteristics being measured
+
+https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-08-24/readme.md 
+https://www.nature.com/articles/sdata201419
 
 ## Exploratory data analysis
 
-...
+Description of data processing you need to do to prepare for analysis, such as joining multiple data sets, handling missing data, etc.
+
+Visualizations, summary statistics, and narrative to describe the distribution of the response variable.
+
+```{r}
+#| label: eda
+
+lemurs_filtered |>
+  reframe(
+    min_weight = min(weight_g), 
+    max_weight = max(weight_g), 
+    mean_weight = mean(weight_g), 
+    median_weight = median(weight_g)
+  )
+
+weight_q25 <- lemurs_filtered |>
+  reframe(iqr_weight = quantile(p = 0.25, weight_g))
+
+weight_q75 <- lemurs_filtered |>
+  reframe(iqr_weight = quantile(p = 0.75, weight_g))
+
+ggplot(lemurs_filtered, aes(x = weight_g)) +
+  geom_histogram() +
+  geom_vline(xintercept = c(as.numeric(weight_q25), as.numeric(weight_q75)), 
+             color = "red", linetype = "dashed") +
+  labs(
+    title = "Distribution of Lemur Weight in Grams", 
+    x = "Weight (grams)", 
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| label: extra
+
+lemurs_filtered |>
+  count(sex)
+
+lemurs_filtered |>
+  count(birth_type)
+
+lemurs_filtered |>
+  count(litter_size)
+
+ggplot(lemurs_filtered, aes(x = n_known_offspring)) +
+  geom_histogram() +
+  labs(
+    title = "Distribution of Number of Known Offspring", 
+    x = "Number of Known Offspring", 
+    y = "Count"
+  ) +
+  theme_minimal()
+
+lemurs_filtered |>
+  count(age_category)
+
+lemurs_filtered |>
+  count(preg_status)
+```
+
 
 ## Analysis approach
 
-...
+a description of the potential predictor variables of interest
+
+regression model technique (multiple linear regression for quantitative response variable or logistic regression for a categorical response variable)
 
 ## Data dictionary
 
