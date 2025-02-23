@@ -10,10 +10,9 @@ editor: visual
 
 ```{r}
 #| label: load-pkg-data
-#| message: FALSE
+
 library(tidyverse)
 library(tidymodels)
-# add other packages as needed
 
 lemurs <- read_csv("data/lemur_data.csv")
 
@@ -81,6 +80,8 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
 
 ```{r}
 #| label: extra
+
+# potential variables of interest
 
 lemurs_filtered |>
   count(sex)
