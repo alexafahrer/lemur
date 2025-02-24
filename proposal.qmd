@@ -100,12 +100,6 @@ ggplot(lemurs_filtered, aes(x = n_known_offspring)) +
     y = "Count"
   ) +
   theme_minimal()
-
-lemurs_filtered |>
-  count(age_category)
-
-lemurs_filtered |>
-  count(preg_status)
 ```
 
 
