@@ -19,7 +19,8 @@ lemurs <- read_csv("data/lemur_data.csv")
 lemurs_filtered <- lemurs |>
   group_by(dlc_id) |>
   filter(weight_g == max(weight_g)) |>
-  ungroup()
+  ungroup() |>
+  drop_na(weight_g)
 ```
 
 ## Introduction
@@ -45,9 +46,9 @@ https://www.nature.com/articles/sdata201419
 
 ## Exploratory data analysis
 
-Description of data processing you need to do to prepare for analysis, such as joining multiple data sets, handling missing data, etc.
+All of our data is in the “lemur_data.csv” file, so we will not need to join multiple data sets. The original data set has 82,609 rows. If a lemur was weighed multiple times while at the Duke Lemur Center, each new weight is a new observation in the data set, so there are multiple rows for each lemur. For our analysis, we want to focus on the unique lemurs in the data set, so we will filter the data set to take the maximum weight for each lemur by its DLC ID. This way, each row will be an individual lemur, rather than each lemur having multiple rows showing its weight change. We plan to drop rows with NA values in our response variable of interest. After this data processing, we are left with 2,417 rows, each representing a lemur.
 
-Visualizations, summary statistics, and narrative to describe the distribution of the response variable.
+We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. Now that we know the distribution of our response variable weight_g, we can examine potential predictors. 
 
 ```{r}
 #| label: eda
@@ -62,9 +63,10 @@ lemurs_filtered |>
 
 weight_q25 <- lemurs_filtered |>
   reframe(iqr_weight = quantile(p = 0.25, weight_g))
-
+weight_q25
 weight_q75 <- lemurs_filtered |>
   reframe(iqr_weight = quantile(p = 0.75, weight_g))
+weight_q75
 
 ggplot(lemurs_filtered, aes(x = weight_g)) +
   geom_histogram() +
@@ -77,6 +79,9 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
   ) +
   theme_minimal()
 ```
+
+
+## Analysis approach
 
 ```{r}
 #| label: extra
@@ -101,9 +106,6 @@ ggplot(lemurs_filtered, aes(x = n_known_offspring)) +
   ) +
   theme_minimal()
 ```
-
-
-## Analysis approach
 
 a description of the potential predictor variables of interest
 
