@@ -25,15 +25,15 @@ lemurs_filtered <- lemurs |>
 
 ## Introduction
 
-Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs, because the more wealth of knowledge we have on this species is the most effective way for us to save them from extinction. They are endemic only to Madagascar,  meaning they are completely native to the Madagascar island, so their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild.
+Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs, because this is the most effective way for us to save them from extinction. They are native only to Madagascar and their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild. 
 
-By analyzing the key factors influencing lemurs' health, reproduction, and social dynamics, the Duke Lemur Center optimizes its conservation efforts. The more we understand these incredible animals, the better we can educate people worldwide about their uniqueness, the importance of protecting them, and the ways we can all contribute to their survival.
+The Duke Lemur Center is the largest population of lemurs outside of Madagascar. By analyzing the key factors influencing lemurs' health, reproduction, and social dynamics, the Duke Lemur Center optimizes its conservation efforts. The more we understand these animals, the better we can educate people about their uniqueness, the importance of protecting them, and the ways we can all contribute to their survival.
 
-Research question: How do factors of sex, whether they were born in the wild or in captivity, litter size, and number of known offspring predict lemur weight at the Duke Lemur Center?
+Our research question is: How do sex, birth location (born in the wild or in captivity), litter size, and number of known offspring predict lemur weight at the Duke Lemur Center?
 
-Understanding the factors that impact lemur weight is crucial for their health, well-being, and conservation. Weight can serve as an indicator of overall health, reproductive success, and disease risk. By identifying key predictors of lemur weight, researchers and caretakers can refine dietary plans, improve habitat management, and enhance conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform best practices for lemur care in captivity and the wild.
+Our research question is important because understanding the factors that impact lemur weight is crucial for their health and conservation. By identifying key predictors of lemur weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform best practices for lemur care in captivity and the wild.
 
-We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands or life history traits.
+We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands. 
 
 ## Data description
 
@@ -49,7 +49,7 @@ https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-08-24/re
 
 All of our data is in the “lemur_data.csv” file, so we will not need to join multiple data sets. The original data set has 82,609 rows. If a lemur was weighed multiple times while at the Duke Lemur Center, each new weight is a new observation in the data set, so there are multiple rows for each lemur. For our analysis, we want to focus on the unique lemurs in the data set, so we will filter the data set to take the maximum weight for each lemur by its DLC ID. This way, each row will be an individual lemur, rather than each lemur having multiple rows showing its weight change. We plan to drop rows with NA values in our response variable of interest. After this data processing, we are left with 2,417 rows, each representing a lemur.
 
-We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. Now that we know the distribution of our response variable weight_g, we can examine potential predictors.
+We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 1,000 grams. We may need to remove this lemur from the data set if this is an influential point. 
 
 ```{r}
 #| label: eda
@@ -80,6 +80,8 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
   ) +
   theme_minimal()
 ```
+
+Now that we know the distribution of our response variable weight_g, we can examine potential predictors.
 
 ## Analysis approach
 
@@ -113,4 +115,4 @@ regression model technique (multiple linear regression for quantitative response
 
 ## Data dictionary
 
-The data dictionary can be found [here]("~/Project/project-Beta-hats/data/README.md")
+The data dictionary can be found [here](~/Project/project-Beta-hats/data/README.md)
