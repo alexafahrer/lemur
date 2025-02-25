@@ -28,7 +28,7 @@ by [Jesse Mostipak](https://github.com/rfordatascience/tidytuesday/issues/204).
 > ### Taxonomic Code
 >
 > The following table is the taxonomic code, from [Duke Lemur Center Database
-> here](https://duke.qualtrics.com/jfe/form/SV_cZMTHoHiAljNGXX?Q_JFE=qdg).
+> ](https://duke.qualtrics.com/jfe/form/SV_cZMTHoHiAljNGXX?Q_JFE=qdg).
 
 | **Taxon** | **Latin name**               | **Common name**              |
 |:----------|:-----------------------------|:-----------------------------|

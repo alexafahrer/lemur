@@ -13,6 +13,7 @@ editor: visual
 
 library(tidyverse)
 library(tidymodels)
+library(knitr)
 
 lemurs <- read_csv("data/lemur_data.csv")
 
@@ -49,25 +50,25 @@ https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-08-24/re
 
 All of our data is in the “lemur_data.csv” file, so we will not need to join multiple data sets. The original data set has 82,609 rows. If a lemur was weighed multiple times while at the Duke Lemur Center, each new weight is a new observation in the data set, so there are multiple rows for each lemur. For our analysis, we want to focus on the unique lemurs in the data set, so we will filter the data set to take the maximum weight for each lemur by its DLC ID. This way, each row will be an individual lemur, rather than each lemur having multiple rows showing its weight change. We plan to drop rows with NA values in our response variable of interest. After this data processing, we are left with 2,417 rows, each representing a lemur.
 
-We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 1,000 grams. We may need to remove this lemur from the data set if this is an influential point. 
+We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 1,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis. 
 
 ```{r}
 #| label: eda
 
-lemurs_filtered |>
-  reframe(
-    min_weight = min(weight_g), 
-    max_weight = max(weight_g), 
+lemur_weight_summary <- lemurs_filtered |>
+  summarize(
+    min_weight = min(weight_g),
+    q25_weight = quantile(weight_g, 0.25),
+    median_weight = median(weight_g),
     mean_weight = mean(weight_g), 
-    median_weight = median(weight_g)
+    q75_weight = quantile(weight_g, 0.75), 
+    max_weight = max(weight_g)
   )
+lemur_weight_summary |>
+  kable(digits = 3)
 
-weight_q25 <- lemurs_filtered |>
-  reframe(iqr_weight = quantile(p = 0.25, weight_g))
-weight_q25
-weight_q75 <- lemurs_filtered |>
-  reframe(iqr_weight = quantile(p = 0.75, weight_g))
-weight_q75
+weight_q25 <- lemur_weight_summary$q25_weight
+weight_q75 <- lemur_weight_summary$q75_weight
 
 ggplot(lemurs_filtered, aes(x = weight_g)) +
   geom_histogram() +
@@ -75,6 +76,7 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
              color = "red", linetype = "dashed") +
   labs(
     title = "Distribution of Lemur Weight in Grams", 
+    subtitle = "Red lines represent the 25th and 75th quantiles",
     x = "Weight (grams)", 
     y = "Count"
   ) +
