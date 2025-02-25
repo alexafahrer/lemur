@@ -113,4 +113,4 @@ regression model technique (multiple linear regression for quantitative response
 
 ## Data dictionary
 
-The data dictionary can be found [here](ADD%20LINK!!!) \[Update the link and remove this note!\]
+The data dictionary can be found [here]("~/Project/project-Beta-hats/data/README.md")
