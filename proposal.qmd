@@ -109,11 +109,18 @@ ggplot(lemurs_filtered, aes(x = n_known_offspring)) +
     y = "Count"
   ) +
   theme_minimal()
+
+lemurs_filtered |>
+  count(n_known_offspring)
 ```
 
-a description of the potential predictor variables of interest
+The potential predictor variables of interest include sex, birth type, litter size, and number of known offspring. 
 
-regression model technique (multiple linear regression for quantitative response variable or logistic regression for a categorical response variable)
+Sex and birth type are categorical variables, which could help explore differences in weight between male and female lemurs and those born in the wild or those born in captivity. The sex variable takes on values F for female, M for male, and ND for not determined, so we would focus on observations that are F or M. Birth type includes captive-born (CB), wild-born (WB) or of unknown birth type (UNK). When examining the data, we see that the vast majority of lemurs are captive-born, so that is something we will have to consider when determining if there is enough data to make birth type a useful predictor. 
+
+Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The distribution of the number of known offspring is shown in the histogram, which is right skewed and unimodal. Most lemurs have between 1 and 4 offspring, but there are multiple lemurs with over 20 known offspring. 
+
+Since our intended response variable (weight) is quantative, multiple linear regression would be appropriate for modeling lemur weight based on sex, birth type, litter size, and number of known offspring. We would not use logistic regression since the response variable is quantitative. The analysis would also include checking for multicollinearity and ensuring the assumption of regression models are met. This approach will allow for a comprehensive examination of the factors influencing lemur characteristics and biological outcomes. 
 
 ## Data dictionary
 
