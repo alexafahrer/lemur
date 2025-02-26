@@ -26,7 +26,7 @@ lemurs_filtered <- lemurs |>
 
 ## Introduction
 
-Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs, because this is the most effective way for us to save them from extinction. They are native only to Madagascar and their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild. 
+Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs, because this is the most effective way for us to save them from extinction. They are native only to Madagascar and their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild.
 
 The Duke Lemur Center is the largest population of lemurs outside of Madagascar. By analyzing the key factors influencing lemurs' health, reproduction, and social dynamics, the Duke Lemur Center optimizes its conservation efforts. The more we understand these animals, the better we can educate people about their uniqueness, the importance of protecting them, and the ways we can all contribute to their survival.
 
@@ -34,23 +34,23 @@ Our research question is: How do sex, birth location (born in the wild or in cap
 
 Our research question is important because understanding the factors that impact lemur weight is crucial for their health and conservation. By identifying key predictors of lemur weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform best practices for lemur care in captivity and the wild.
 
-We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands. 
+We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands.
 
 ## Data description
 
-The source of the data set
+The dataset can be found here: <https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-08-24/readme.md> 
 
-A description of when and how the data were originally collected (by the original data curator, not necessarily how you found the data)
+The research article with information about the dataset can be found here: <https://www.nature.com/articles/sdata201419> 
 
-A description of the observations and general characteristics being measured
+This dataset was taken from the Duke Lemur Center, and Jesse Mostipak cleaned it. The Duke Lemur Center has compiled information on all the lemurs in its facility since 1966 (this dataset was updated in 2021). These records have been in multiple different formats throughout the years, and they were all compiled into one dataset using SAS software.
 
-https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-08-24/readme.md https://www.nature.com/articles/sdata201419
+The dataset has information on each lemur from the Duke Lemur Center. Each individual row represents a lemur, and there are multiple rows for each time each lemur was weighed. The different columns represent different characteristics of each lemur. The data has information about their birth, including where they were born, how they were born (in captivity or in the wild), and their date of birth. It has general descriptive information for the lemurs, such as height, weight, and sex. It also has information about their pregnancy status, their age, and date of death (if they passed away).
 
 ## Exploratory data analysis
 
 All of our data is in the “lemur_data.csv” file, so we will not need to join multiple data sets. The original data set has 82,609 rows. If a lemur was weighed multiple times while at the Duke Lemur Center, each new weight is a new observation in the data set, so there are multiple rows for each lemur. For our analysis, we want to focus on the unique lemurs in the data set, so we will filter the data set to take the maximum weight for each lemur by its DLC ID. This way, each row will be an individual lemur, rather than each lemur having multiple rows showing its weight change. We plan to drop rows with NA values in our response variable of interest. After this data processing, we are left with 2,417 rows, each representing a lemur.
 
-We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 1,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis. 
+We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 1,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
 
 ```{r}
 #| label: eda
@@ -114,13 +114,13 @@ lemurs_filtered |>
   count(n_known_offspring)
 ```
 
-The potential predictor variables of interest include sex, birth type, litter size, and number of known offspring. 
+The potential predictor variables of interest include sex, birth type, litter size, and number of known offspring.
 
-Sex and birth type are categorical variables, which could help explore differences in weight between male and female lemurs and those born in the wild or those born in captivity. The sex variable takes on values F for female, M for male, and ND for not determined, so we would focus on observations that are F or M. Birth type includes captive-born (CB), wild-born (WB) or of unknown birth type (UNK). When examining the data, we see that the vast majority of lemurs are captive-born, so that is something we will have to consider when determining if there is enough data to make birth type a useful predictor. 
+Sex and birth type are categorical variables, which could help explore differences in weight between male and female lemurs and those born in the wild or those born in captivity. The sex variable takes on values F for female, M for male, and ND for not determined, so we would focus on observations that are F or M. Birth type includes captive-born (CB), wild-born (WB) or of unknown birth type (UNK). When examining the data, we see that the vast majority of lemurs are captive-born, so that is something we will have to consider when determining if there is enough data to make birth type a useful predictor.
 
-Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The distribution of the number of known offspring is shown in the histogram, which is right skewed and unimodal. Most lemurs have between 1 and 4 offspring, but there are multiple lemurs with over 20 known offspring. 
+Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The distribution of the number of known offspring is shown in the histogram, which is right skewed and unimodal. Most lemurs have between 1 and 4 offspring, but there are multiple lemurs with over 20 known offspring.
 
-Since our intended response variable (weight) is quantative, multiple linear regression would be appropriate for modeling lemur weight based on sex, birth type, litter size, and number of known offspring. We would not use logistic regression since the response variable is quantitative. The analysis would also include checking for multicollinearity and ensuring the assumption of regression models are met. This approach will allow for a comprehensive examination of the factors influencing lemur characteristics and biological outcomes. 
+Since our intended response variable (weight) is quantative, multiple linear regression would be appropriate for modeling lemur weight based on sex, birth type, litter size, and number of known offspring. We would not use logistic regression since the response variable is quantitative. The analysis would also include checking for multicollinearity and ensuring the assumption of regression models are met. This approach will allow for a comprehensive examination of the factors influencing lemur characteristics and biological outcomes.
 
 ## Data dictionary
 
