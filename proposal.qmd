@@ -38,9 +38,9 @@ We expect that sex will be a significant predictor of lemur weight, with males g
 
 ## Data description
 
-The dataset can be found here: <https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-08-24/readme.md> 
+The dataset can be found [here](https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-08-24/readme.md>).
 
-The research article with information about the dataset can be found here: <https://www.nature.com/articles/sdata201419> 
+The research article with information about the dataset can be found [here](https://www.nature.com/articles/sdata201419>).
 
 This dataset was taken from the Duke Lemur Center, and Jesse Mostipak cleaned it. The Duke Lemur Center has compiled information on all the lemurs in its facility since 1966 (this dataset was updated in 2021). These records have been in multiple different formats throughout the years, and they were all compiled into one dataset using SAS software.
 
@@ -120,8 +120,8 @@ Sex and birth type are categorical variables, which could help explore differenc
 
 Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The distribution of the number of known offspring is shown in the histogram, which is right skewed and unimodal. Most lemurs have between 1 and 4 offspring, but there are multiple lemurs with over 20 known offspring.
 
-Since our intended response variable (weight) is quantative, multiple linear regression would be appropriate for modeling lemur weight based on sex, birth type, litter size, and number of known offspring. We would not use logistic regression since the response variable is quantitative. The analysis would also include checking for multicollinearity and ensuring the assumption of regression models are met. This approach will allow for a comprehensive examination of the factors influencing lemur characteristics and biological outcomes.
+Since our intended response variable (weight) is quantitative, multiple linear regression would be appropriate for modeling lemur weight based on sex, birth type, litter size, and number of known offspring. We would not use logistic regression since the response variable is quantitative. The analysis would also include checking for multicollinearity and ensuring the assumption of regression models are met. This approach will allow for a comprehensive examination of the factors influencing lemur characteristics and biological outcomes.
 
 ## Data dictionary
 
-The data dictionary can be found [here](~/Project/project-Beta-hats/data/README.md)
+The data dictionary can be found [here](data/README.md) and [here on GitHub](https://github.com/sta221-sp25/project-Beta-hats/blob/main/data/README.md).
