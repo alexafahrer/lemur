@@ -1,3 +1,3 @@
 # Project title
-by Team name
+by Beta Hats
 
