@@ -1,7 +1,7 @@
 ---
 title: "Your project title"
-author: "Team Name: Team member 1, Team member 2, Team member 3, Team member 4"
-date: "Update date"
+author: "Team Name: Irene Biju, Christina Zhang, Alexa Fahrer, Grace Rendino"
+date: "March 20, 2025"
 format: pdf
 execute: 
   warning: false
@@ -11,9 +11,29 @@ editor: visual
 ---
 
 ```{r}
-#| label: load packages and data
+#| label: packages-and-data
+
+library(tidyverse)
+library(tidymodels)
+library(knitr)
+
+lemurs <- read_csv("data/lemur_data.csv")
+
+lemurs_filtered <- lemurs |>
+  group_by(dlc_id) |>
+  filter(weight_g == max(weight_g)) |>
+  ungroup() |>
+  drop_na(weight_g)
 
 ```
+
+## Description of Dataset
+
+This dataset was taken from the Duke Lemur Center, and Jesse Mostipak cleaned it. The Duke Lemur Center has compiled information on all the lemurs in its facility since 1966 (this dataset was updated in 2021). 
+
+The dataset has information on each lemur from the Duke Lemur Center. Each individual row represents a lemur, and there are multiple rows for each time each lemur was weighed. The different columns represent different characteristics of each lemur. The data has information about their birth, including where they were born, how they were born (in captivity or in the wild), and their date of birth. It has general descriptive information for the lemurs, such as height, weight, and sex. It also has information about their pregnancy status, their age, and date of death (if they passed away).
+
+
 
 Your written report goes here!
 
