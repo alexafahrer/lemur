@@ -29,9 +29,98 @@ lemurs_filtered <- lemurs |>
 
 ## Description of Dataset
 
-This dataset was taken from the Duke Lemur Center, and Jesse Mostipak cleaned it. The Duke Lemur Center has compiled information on all the lemurs in its facility since 1966 (this dataset was updated in 2021). 
+This dataset was taken from the Duke Lemur Center, and Jesse Mostipak cleaned it. The Duke Lemur Center has compiled information on all the lemurs in its facility since 1966 (this dataset was updated in 2021).
 
 The dataset has information on each lemur from the Duke Lemur Center. Each individual row represents a lemur, and there are multiple rows for each time each lemur was weighed. The different columns represent different characteristics of each lemur. The data has information about their birth, including where they were born, how they were born (in captivity or in the wild), and their date of birth. It has general descriptive information for the lemurs, such as height, weight, and sex. It also has information about their pregnancy status, their age, and date of death (if they passed away).
+
+```{r}
+#| label: univariate-eda-response
+
+lemur_weight_summary <- lemurs_filtered |>
+  summarize(
+    min_weight = min(weight_g),
+    q25_weight = quantile(weight_g, 0.25),
+    median_weight = median(weight_g),
+    mean_weight = mean(weight_g), 
+    q75_weight = quantile(weight_g, 0.75), 
+    max_weight = max(weight_g)
+  )
+lemur_weight_summary |>
+  kable(digits = 3)
+
+weight_q25 <- lemur_weight_summary$q25_weight
+weight_q75 <- lemur_weight_summary$q75_weight
+
+ggplot(lemurs_filtered, aes(x = weight_g)) +
+  geom_histogram() +
+  geom_vline(xintercept = c(as.numeric(weight_q25), as.numeric(weight_q75)), 
+             color = "red", linetype = "dashed") +
+  labs(
+    title = "Distribution of Lemur Weight in Grams", 
+    subtitle = "Red lines represent the 25th and 75th quantiles",
+    x = "Weight (grams)", 
+    y = "Count"
+  ) +
+  theme_minimal()
+
+
+
+
+```
+
+```{r}
+#| label: univariate-eda-predictors
+
+ggplot(lemurs_filtered, aes(x = sex)) +
+  geom_bar() +
+  labs(
+    title = "Distribution of Sex of Lemurs", 
+    x = "Sex", 
+    y = "Count"
+  ) +
+  theme_minimal()
+
+lemurs_filtered <- lemurs_filtered |>
+  mutate(birth_type = case_when(
+    birth_type == "CB" ~ "Captive-Born",
+    birth_type == "WB" ~ "Wild-Born",
+    birth_type == "Unk" ~ "Unknown"
+  ))
+
+ggplot(lemurs_filtered, aes(x = birth_type)) +
+  geom_bar() +
+  labs(
+    title = "Distribution of Birth Type of Lemurs", 
+    x = "Birth Type", 
+    y = "Count"
+  ) +
+  theme_minimal()
+
+lemurs_dropna_litter <- lemurs_filtered |>
+  drop_na(litter_size)
+
+ggplot(lemurs_dropna_litter, aes(x = litter_size)) +
+  geom_histogram() +
+  labs(
+    title = "Distribution of Litter Size of Lemurs", 
+    x = "Litter Size", 
+    y = "Count"
+  ) +
+  theme_minimal()
+
+lemurs_dropna_offspring <- lemurs_filtered |>
+  drop_na(n_known_offspring)
+
+ggplot(lemurs_dropna_offspring, aes(n_known_offspring)) +
+  geom_bar() +
+  labs(
+    title = "Distribution of Known Offspring of Lemurs", 
+    x = "Number of Known Offspring", 
+    y = "Count"
+  ) +
+  theme_minimal()
+
+```
 
 
 
