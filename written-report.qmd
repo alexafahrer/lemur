@@ -1,6 +1,6 @@
 ---
 title: "Your project title"
-author: "Team Name: Irene Biju, Christina Zhang, Alexa Fahrer, Grace Rendino"
+author: "Beta Hats: Irene Biju, Christina Zhang, Alexa Fahrer, Grace Rendino"
 date: "March 20, 2025"
 format: pdf
 execute: 
@@ -23,15 +23,48 @@ lemurs_filtered <- lemurs |>
   group_by(dlc_id) |>
   filter(weight_g == max(weight_g)) |>
   ungroup() |>
-  drop_na(weight_g)
-
+  drop_na(weight_g) |>
+  mutate(birth_type = case_when(
+    birth_type == "CB" ~ "Captive-Born",
+    birth_type == "WB" ~ "Wild-Born",
+    birth_type == "Unk" ~ "Unknown"
+  ))
 ```
 
-## Description of Dataset
+## Introduction 
+
+Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs, because this is the most effective way for us to save them from extinction. They are native only to Madagascar and their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild.
+
+The Duke Lemur Center is the largest population of lemurs outside of Madagascar. By analyzing the key factors influencing lemurs' health, reproduction, and social dynamics, the Duke Lemur Center optimizes its conservation efforts. The more we understand these animals, the better we can educate people about their uniqueness, the importance of protecting them, and the ways we can all contribute to their survival.
+
+Our research question is: How do sex, birth location (born in the wild or in captivity), litter size, and number of known offspring predict lemur weight at the Duke Lemur Center?
+
+Our research question is important because understanding the factors that impact lemur weight is crucial for their health and conservation. By identifying key predictors of lemur weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform best practices for lemur care in captivity and the wild.
+
+We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands.
+
+
+## Data Set Description
+
+### Data Set
 
 This dataset was taken from the Duke Lemur Center, and Jesse Mostipak cleaned it. The Duke Lemur Center has compiled information on all the lemurs in its facility since 1966 (this dataset was updated in 2021).
 
 The dataset has information on each lemur from the Duke Lemur Center. Each individual row represents a lemur, and there are multiple rows for each time each lemur was weighed. The different columns represent different characteristics of each lemur. The data has information about their birth, including where they were born, how they were born (in captivity or in the wild), and their date of birth. It has general descriptive information for the lemurs, such as height, weight, and sex. It also has information about their pregnancy status, their age, and date of death (if they passed away).
+
+### Key Variables
+
+The response variable of interest is weight. The predictor variables of interest include sex, birth type, litter size, and number of known offspring.
+
+Sex and birth type are categorical variables, which could help explore differences in weight between male and female lemurs and those born in the wild or those born in captivity. The sex variable takes on values F for female, M for male, and ND for not determined. Birth type includes captive-born (CB), wild-born (WB) or of unknown birth type (UNK).
+
+Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The number of known offspring takes on a wider range of values, with some lemurs having over 20 known offspring.
+
+## Exploratory Data Analysis
+
+### Univariate EDA
+
+First, we will examine the distribution of the response variable: weight (`weight_g`). 
 
 ```{r}
 #| label: univariate-eda-response
@@ -62,56 +95,56 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
     y = "Count"
   ) +
   theme_minimal()
+```
+
+After filtering, weight_g represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
+
+Now, we will examine the univariate EDA of the predictors. 
+
+```{r}
+#| label: univariate-eda-sex
+
+lemurs_filtered |>
+  count(sex) |>
+  mutate(prop = n/sum(n))
+
+lemurs_filtered <- lemurs_filtered |>
+  filter(sex != "ND")
+```
 
 
 
+```{r}
+#| label: univariate-eda-birth
 
+lemurs_filtered |>
+  count(birth_type) |>
+  mutate(prop = n/sum(n))
 ```
 
 ```{r}
-#| label: univariate-eda-predictors
-
-ggplot(lemurs_filtered, aes(x = sex)) +
-  geom_bar() +
-  labs(
-    title = "Distribution of Sex of Lemurs", 
-    x = "Sex", 
-    y = "Count"
-  ) +
-  theme_minimal()
-
-lemurs_filtered <- lemurs_filtered |>
-  mutate(birth_type = case_when(
-    birth_type == "CB" ~ "Captive-Born",
-    birth_type == "WB" ~ "Wild-Born",
-    birth_type == "Unk" ~ "Unknown"
-  ))
-
-ggplot(lemurs_filtered, aes(x = birth_type)) +
-  geom_bar() +
-  labs(
-    title = "Distribution of Birth Type of Lemurs", 
-    x = "Birth Type", 
-    y = "Count"
-  ) +
-  theme_minimal()
+#| label: univariate-eda-litter
 
 lemurs_dropna_litter <- lemurs_filtered |>
   drop_na(litter_size)
 
 ggplot(lemurs_dropna_litter, aes(x = litter_size)) +
-  geom_histogram() +
+  geom_bar() +
   labs(
     title = "Distribution of Litter Size of Lemurs", 
     x = "Litter Size", 
     y = "Count"
   ) +
   theme_minimal()
+```
+
+```{r}
+#| label: univariate-eda-offspring
 
 lemurs_dropna_offspring <- lemurs_filtered |>
   drop_na(n_known_offspring)
 
-ggplot(lemurs_dropna_offspring, aes(n_known_offspring)) +
+ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring)) +
   geom_bar() +
   labs(
     title = "Distribution of Known Offspring of Lemurs", 
@@ -120,12 +153,93 @@ ggplot(lemurs_dropna_offspring, aes(n_known_offspring)) +
   ) +
   theme_minimal()
 
+lemurs_dropna_offspring |>
+  summarize(
+    min_offspring = min(n_known_offspring),
+    q25_offspring = quantile(n_known_offspring, 0.25),
+    median_offspring = median(n_known_offspring),
+    mean_offspring = mean(n_known_offspring), 
+    q75_offspring = quantile(n_known_offspring, 0.75), 
+    max_offspring = max(n_known_offspring)
+  ) |>
+  kable(digits = 3)
 ```
 
+### Bivariate EDA
 
+```{r}
+#| label: bivariate-eda-sex
 
-Your written report goes here!
+ggplot(lemurs_filtered, aes(x = weight_g, fill = sex)) +
+  geom_density(alpha = 0.5) +
+  scale_fill_manual(values = c("hotpink", "blue")) +
+  theme_minimal()
 
-::: callout-important
-Before you submit, make sure your code chunks are turned off with `echo: false` and there are no warnings or messages with `warning: false` and `message: false` in the YAML.
-:::
+ggplot(lemurs_filtered, aes(x = sex, y = weight_g, fill = sex)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("hotpink", "blue")) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+```{r}
+#| label: bivariate-eda-birth
+
+ggplot(lemurs_filtered, aes(x = weight_g)) +
+  geom_density() +
+  theme_minimal() +
+  facet_grid(birth_type~.)
+
+ggplot(lemurs_filtered, aes(y = weight_g, x = birth_type)) +
+  geom_boxplot() +
+  theme_minimal()
+```
+
+```{r}
+#| label: bivariate-eda-litter
+
+ggplot(lemurs_dropna_litter, aes(x = factor(litter_size), y = weight_g)) +
+  geom_boxplot() +
+  theme_minimal()
+```
+
+```{r}
+#| label: bivariate-eda-offspring
+
+ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring, y = weight_g)) +
+  geom_jitter(width = 0.2, alpha = 0.6) +
+  geom_smooth(method = "loess", se = TRUE, color = "blue") +
+  #geom_point() +
+  theme_minimal()
+```
+
+### Potential Interaction Effects
+
+```{r}
+#| label: model
+
+model <- lm(weight_g ~ sex + litter_size * n_known_offspring,
+            data = lemurs_filtered)
+tidy(model) |>
+  kable(digits = 3)
+```
+
+```{r}
+#| label: interactions
+
+ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = sex)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +  
+  labs(title = "Does Sex Modify the Effect of Number of Offspring on Weight?")
+
+ggplot(lemurs_filtered, aes(x = litter_size, y = weight_g, color = sex)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +  
+  labs(title = "Does Sex Modify the Effect of Litter Size on Weight?")
+
+ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = factor(litter_size))) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +  
+  labs(title = "Does Litter Size Modify the Effect of Number of Offspring on Weight?")
+```
+
