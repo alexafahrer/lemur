@@ -50,7 +50,7 @@ The dataset has information on each lemur from the Duke Lemur Center. Each indiv
 
 All of our data is in the “lemur_data.csv” file, so we will not need to join multiple data sets. The original data set has 82,609 rows. If a lemur was weighed multiple times while at the Duke Lemur Center, each new weight is a new observation in the data set, so there are multiple rows for each lemur. For our analysis, we want to focus on the unique lemurs in the data set, so we will filter the data set to take the maximum weight for each lemur by its DLC ID. This way, each row will be an individual lemur, rather than each lemur having multiple rows showing its weight change. We plan to drop rows with NA values in our response variable of interest. After this data processing, we are left with 2,417 rows, each representing a lemur.
 
-We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
+We are interested in weight (weight_g) as the response variable. After our filtering, this variable represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 1,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
 
 ```{r}
 #| label: eda
@@ -125,3 +125,11 @@ Since our intended response variable (weight) is quantitative, multiple linear r
 ## Data dictionary
 
 The data dictionary can be found [here](data/README.md) and [here on GitHub](https://github.com/sta221-sp25/project-Beta-hats/blob/main/data/README.md).
+
+### **Bivariate Relationships and Potential Interaction Effects**
+
+To understand how predictor variables relate to lemur weight, we examine their individual relationships and potential interactions. Sex is expected to be a strong predictor, as males generally weigh more than females. Birth type may also influence weight, with wild-born lemurs potentially exhibiting different growth patterns compared to captive-born lemurs due to environmental and dietary differences.
+
+Litter size could impact weight, as lemurs from larger litters may have lower birth weights due to shared maternal resources. The number of known offspring may also play a role, particularly for females, if reproductive energy expenditure affects body mass.
+
+Interactions between variables may further explain weight differences. Sex and birth type may interact, as wild-born males and females could follow different growth trends compared to their captive-born counterparts. The relationship between sex and number of offspring may highlight reproductive energy demands, while birth type and litter size could reveal differences in maternal investment. Additionally, if lemurs from larger litters tend to have more offspring themselves, this could suggest a pattern affecting adult weight.
