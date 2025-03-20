@@ -31,7 +31,7 @@ lemurs_filtered <- lemurs |>
   ))
 ```
 
-## Introduction 
+## Introduction
 
 Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs, because this is the most effective way for us to save them from extinction. They are native only to Madagascar and their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild.
 
@@ -42,7 +42,6 @@ Our research question is: How do sex, birth location (born in the wild or in cap
 Our research question is important because understanding the factors that impact lemur weight is crucial for their health and conservation. By identifying key predictors of lemur weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform best practices for lemur care in captivity and the wild.
 
 We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands.
-
 
 ## Data Set Description
 
@@ -64,7 +63,7 @@ Litter size and number of offspring are quantitative variables that may reveal p
 
 ### Univariate EDA
 
-First, we will examine the distribution of the response variable: weight (`weight_g`). 
+First, we will examine the distribution of the response variable: weight (`weight_g`).
 
 ```{r}
 #| label: univariate-eda-response
@@ -99,7 +98,7 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
 
 After filtering, weight_g represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
 
-Now, we will examine the univariate EDA of the predictors. 
+Now, we will examine the univariate EDA of the predictors.
 
 ```{r}
 #| label: univariate-eda-sex
@@ -112,7 +111,7 @@ lemurs_filtered <- lemurs_filtered |>
   filter(sex != "ND")
 ```
 
-
+This analysis examines the distribution of lemurs by sex in the dataset. The initial count shows that males (M) make up approximately 51.7% of the dataset, while females (F) constitute around 47.9%. A small proportion (0.37%) of entries are labeled as "ND" (not determined). Given the minimal representation of the "ND" category, the dataset was filtered to remove these cases for cleaner analysis. The slight male bias in the dataset could be due to sampling methods, natural population differences, or data collection biases, warranting further investigation.
 
 ```{r}
 #| label: univariate-eda-birth
@@ -121,6 +120,8 @@ lemurs_filtered |>
   count(birth_type) |>
   mutate(prop = n/sum(n))
 ```
+
+This EDA examines the distribution of lemurs based on their birth type. The majority of lemurs in the dataset (93.4%) are captive-born, while only 5.6% are wild-born. A small proportion (1.0%) have an unknown birth type. The strong dominance of captive-born individuals suggests that the dataset primarily represents lemurs in managed care rather than wild populations, which makes sense in the context of the Duke Lemur Center data. This could be due to conservation efforts, breeding programs, or the accessibility of captive lemur data.
 
 ```{r}
 #| label: univariate-eda-litter
@@ -137,6 +138,8 @@ ggplot(lemurs_dropna_litter, aes(x = litter_size)) +
   ) +
   theme_minimal()
 ```
+
+This shows the distribution of litter sizes among lemurs. The majority of lemurs have a litter size of one, as the median of this distribution is 1, followed by a smaller but still substantial number with a litter size of two. While the range of litter sizes in this data set go from 1 to 4, it is observed that litter sizes of three and four are much less common, as this is a right-skewed distribution. This suggests that single births are the norm for lemurs, while larger litters occur less frequently.
 
 ```{r}
 #| label: univariate-eda-offspring
@@ -165,7 +168,9 @@ lemurs_dropna_offspring |>
   kable(digits = 3)
 ```
 
-### Bivariate EDA
+The histogram displays the distribution of the number of known offspring among lemurs. The data exhibits a right-skewed distribution, with most lemurs having a relatively small number of offspring and fewer individuals producing large numbers of offspring, as it ranges from 0 to 37. The highest frequency is concentrated around 0 to 3 offspring, indicating that most lemurs have few known offspring. The frequency sharply declines as the number of offspring increases. A small number of lemurs have 10 or more known offspring, but these cases are rare. The presence of extreme values (lemurs with more than 20-30 offspring) suggests a few highly reproductive individuals.
+
+Bivariate EDA
 
 ```{r}
 #| label: bivariate-eda-sex
@@ -242,4 +247,3 @@ ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = factor(
   geom_smooth(method = "lm", se = FALSE) +  
   labs(title = "Does Litter Size Modify the Effect of Number of Offspring on Weight?")
 ```
-
