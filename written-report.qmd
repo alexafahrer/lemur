@@ -187,6 +187,12 @@ ggplot(lemurs_filtered, aes(x = sex, y = weight_g, fill = sex)) +
   theme(legend.position = "none")
 ```
 
+The density plot illustrates the weight distribution of male and female lemurs, with males (blue) generally weighing more than females (pink). While the male distribution is slightly shifted to the right, indicating higher weights, there is still considerable overlap between the two sexes. The distribution is right-skewed, meaning that while most lemurs have moderate weights, a few individuals are significantly heavier, creating a long tail on the right side.
+
+The boxplot further compares male and female lemur weights, showing that males have a higher median weight and greater variability. The boxes represent the interquartile range (IQR), with the whiskers extending to the typical weight range. Several outliers appear above the whiskers, indicating a few exceptionally heavy lemurs that may influence the overall weight distribution.
+
+Together, these graphs confirm that males tend to be heavier than females, but the overlap in distributions suggests that other factors, such as birth type, litter size, and number of offspring, may also play a role in determining lemur weight.
+
 ```{r}
 #| label: bivariate-eda-birth
 
@@ -200,6 +206,12 @@ ggplot(lemurs_filtered, aes(y = weight_g, x = birth_type)) +
   theme_minimal()
 ```
 
+The density plot shows the weight distribution of lemurs by birth type. Captive-born lemurs have a concentrated weight range with a clear peak, while wild-born lemurs show greater variability. The unknown category has a similar shape to captive-born but with fewer data points.
+
+The boxplot compares weight distributions across birth types. Captive-born and wild-born lemurs have similar median weights, but wild-born lemurs show greater variability, including more extreme values. The unknown category has the smallest weight range. Outliers appear in all groups, with some lemurs significantly heavier.
+
+These graphs suggest that wild-born lemurs have more diverse weight distributions, likely due to environmental differences before arriving at the Duke Lemur Center.
+
 ```{r}
 #| label: bivariate-eda-litter
 
@@ -207,6 +219,8 @@ ggplot(lemurs_dropna_litter, aes(x = factor(litter_size), y = weight_g)) +
   geom_boxplot() +
   theme_minimal()
 ```
+
+This boxplot visualizes the relationship between litter size and lemur weight. Lemurs from smaller litters (1 or 2) tend to have higher median weights and more weight variability, while those from larger litters (3 or 4) generally weigh less, possibly due to resource competition during early development. Lemurs from single births show the widest weight range, while those from litters of four have more concentrated, lower weights.
 
 ```{r}
 #| label: bivariate-eda-offspring
