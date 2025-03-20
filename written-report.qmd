@@ -1,5 +1,5 @@
 ---
-title: "Your project title"
+title: "Learning about Lemurs"
 author: "Beta Hats: Irene Biju, Christina Zhang, Alexa Fahrer, Grace Rendino"
 date: "March 20, 2025"
 format: pdf
@@ -11,11 +11,15 @@ editor: visual
 ---
 
 ```{r}
-#| label: packages-and-data
+#| label: packages
 
 library(tidyverse)
 library(tidymodels)
 library(knitr)
+```
+
+```{r}
+#| label: data
 
 lemurs <- read_csv("data/lemur_data.csv")
 
@@ -33,13 +37,13 @@ lemurs_filtered <- lemurs |>
 
 ## Introduction
 
-Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs, because this is the most effective way for us to save them from extinction. They are native only to Madagascar and their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild.
+Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs in an attempt to save them from extinction. They are native only to Madagascar and their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild.
 
-The Duke Lemur Center is the largest population of lemurs outside of Madagascar. By analyzing the key factors influencing lemurs' health, reproduction, and social dynamics, the Duke Lemur Center optimizes its conservation efforts. The more we understand these animals, the better we can educate people about their uniqueness, the importance of protecting them, and the ways we can all contribute to their survival.
+The Duke Lemur Center (DLC) is the largest population of lemurs outside of Madagascar. By analyzing the key factors influencing lemurs' health, reproduction, and social dynamics, the Duke Lemur Center optimizes its conservation efforts. The more we understand these animals, the better we can educate people about their uniqueness, the importance of protecting them, and the ways we can all contribute to their survival.
 
 Our research question is: How do sex, birth location (born in the wild or in captivity), litter size, and number of known offspring predict lemur weight at the Duke Lemur Center?
 
-Our research question is important because understanding the factors that impact lemur weight is crucial for their health and conservation. By identifying key predictors of lemur weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform best practices for lemur care in captivity and the wild.
+Our research question is important because understanding the factors that impact lemur weight is crucial for their health and conservation. By identifying key predictors of lemur weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform practices for lemur care in captivity and the wild.
 
 We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands.
 
@@ -47,7 +51,7 @@ We expect that sex will be a significant predictor of lemur weight, with males g
 
 ### Data Set
 
-This dataset was taken from the Duke Lemur Center, and Jesse Mostipak cleaned it. The Duke Lemur Center has compiled information on all the lemurs in its facility since 1966 (this dataset was updated in 2021).
+This dataset was taken from the Duke Lemur Center, and Jesse Mostipak cleaned it. The Duke Lemur Center has compiled information on all the lemurs in its facility since 1966; this dataset has information from 1966 to 2021.
 
 The dataset has information on each lemur from the Duke Lemur Center. Each individual row represents a lemur, and there are multiple rows for each time each lemur was weighed. The different columns represent different characteristics of each lemur. The data has information about their birth, including where they were born, how they were born (in captivity or in the wild), and their date of birth. It has general descriptive information for the lemurs, such as height, weight, and sex. It also has information about their pregnancy status, their age, and date of death (if they passed away).
 
@@ -96,7 +100,7 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
   theme_minimal()
 ```
 
-After filtering, weight_g represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
+The first step in our process is to filter the data set to select only 1 row for every lemur. There are multiple rows for a lemur if it was weighed more than once, so we chose to take the maximum weight for each lemur. After filtering, weight_g represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
 
 Now, we will examine the univariate EDA of the predictors.
 
@@ -111,7 +115,7 @@ lemurs_filtered <- lemurs_filtered |>
   filter(sex != "ND")
 ```
 
-This analysis examines the distribution of lemurs by sex in the dataset. The initial count shows that males (M) make up approximately 51.7% of the dataset, while females (F) constitute around 47.9%. A small proportion (0.37%) of entries are labeled as "ND" (not determined). Given the minimal representation of the "ND" category, the dataset was filtered to remove these cases for cleaner analysis. The slight male bias in the dataset could be due to sampling methods, natural population differences, or data collection biases, warranting further investigation.
+This analysis examines the distribution of lemurs by sex in the dataset. The initial count shows that males (M) make up approximately 51.7% of the dataset, while females (F) constitute around 47.9%. A small proportion (0.37%) of entries are labeled as "ND" (not determined). Given the minimal representation of the "ND" category, we filter the dataset to remove "ND" for cleaner analysis. The slight male bias in the dataset could be due to natural population differences. 
 
 ```{r}
 #| label: univariate-eda-birth
@@ -121,7 +125,7 @@ lemurs_filtered |>
   mutate(prop = n/sum(n))
 ```
 
-This EDA examines the distribution of lemurs based on their birth type. The majority of lemurs in the dataset (93.4%) are captive-born, while only 5.6% are wild-born. A small proportion (1.0%) have an unknown birth type. The strong dominance of captive-born individuals suggests that the dataset primarily represents lemurs in managed care rather than wild populations, which makes sense in the context of the Duke Lemur Center data. This could be due to conservation efforts, breeding programs, or the accessibility of captive lemur data.
+This EDA examines the distribution of lemurs based on their birth type. The majority of lemurs in the dataset (93.4%) are captive-born, while only 5.6% are wild-born. A small proportion (1.0%) have an unknown birth type. The strong dominance of captive-born individuals suggests that the dataset primarily represents lemurs in managed care rather than wild populations, which makes sense in the context of the Duke Lemur Center data. Since the overwhelming majority of lemurs in the data set are captive-born, there will not be enough observations for the regression model, and we will remove birth type as a predictor going forward. 
 
 ```{r}
 #| label: univariate-eda-litter
@@ -170,69 +174,104 @@ lemurs_dropna_offspring |>
 
 The histogram displays the distribution of the number of known offspring among lemurs. The data exhibits a right-skewed distribution, with most lemurs having a relatively small number of offspring and fewer individuals producing large numbers of offspring, as it ranges from 0 to 37. The highest frequency is concentrated around 0 to 3 offspring, indicating that most lemurs have few known offspring. The frequency sharply declines as the number of offspring increases. A small number of lemurs have 10 or more known offspring, but these cases are rare. The presence of extreme values (lemurs with more than 20-30 offspring) suggests a few highly reproductive individuals.
 
-Bivariate EDA
+### Bivariate EDA
 
 ```{r}
 #| label: bivariate-eda-sex
 
-ggplot(lemurs_filtered, aes(x = weight_g, fill = sex)) +
-  geom_density(alpha = 0.5) +
-  scale_fill_manual(values = c("hotpink", "blue")) +
-  theme_minimal()
+# ggplot(lemurs_filtered, aes(x = weight_g, fill = sex)) +
+#   geom_density(alpha = 0.5) +
+#   scale_fill_manual(values = c("hotpink", "blue")) +
+#   theme_minimal()
 
 ggplot(lemurs_filtered, aes(x = sex, y = weight_g, fill = sex)) +
   geom_boxplot() +
   scale_fill_manual(values = c("hotpink", "blue")) +
   theme_minimal() +
-  theme(legend.position = "none")
+  theme(legend.position = "none") +
+  labs(
+    title = "Lemur Weight by Sex", 
+    x = "Sex", 
+    y = "Weight (grams)"
+  )
 ```
 
-The density plot illustrates the weight distribution of male and female lemurs, with males (blue) generally weighing more than females (pink). While the male distribution is slightly shifted to the right, indicating higher weights, there is still considerable overlap between the two sexes. The distribution is right-skewed, meaning that while most lemurs have moderate weights, a few individuals are significantly heavier, creating a long tail on the right side.
-
-The boxplot further compares male and female lemur weights, showing that males have a higher median weight and greater variability. The boxes represent the interquartile range (IQR), with the whiskers extending to the typical weight range. Several outliers appear above the whiskers, indicating a few exceptionally heavy lemurs that may influence the overall weight distribution.
-
-Together, these graphs confirm that males tend to be heavier than females, but the overlap in distributions suggests that other factors, such as birth type, litter size, and number of offspring, may also play a role in determining lemur weight.
-
-```{r}
-#| label: bivariate-eda-birth
-
-ggplot(lemurs_filtered, aes(x = weight_g)) +
-  geom_density() +
-  theme_minimal() +
-  facet_grid(birth_type~.)
-
-ggplot(lemurs_filtered, aes(y = weight_g, x = birth_type)) +
-  geom_boxplot() +
-  theme_minimal()
-```
-
-The density plot shows the weight distribution of lemurs by birth type. Captive-born lemurs have a concentrated weight range with a clear peak, while wild-born lemurs show greater variability. The unknown category has a similar shape to captive-born but with fewer data points.
-
-The boxplot compares weight distributions across birth types. Captive-born and wild-born lemurs have similar median weights, but wild-born lemurs show greater variability, including more extreme values. The unknown category has the smallest weight range. Outliers appear in all groups, with some lemurs significantly heavier.
-
-These graphs suggest that wild-born lemurs have more diverse weight distributions, likely due to environmental differences before arriving at the Duke Lemur Center.
+The boxplot compares male and female lemur weights, showing that the weight distribution between males and females is very similar. Females have a slightly higher median weight and greater variability. The boxes represent the interquartile range (IQR), with the whiskers extending to the typical weight range. There is only one outlier that appears above the whiskers: a female lemur with a weight of over 10,000 grams. The weights are extremely similar, which is surprising to us as this contradicts with our hypotheses about male lemurs weighing more, on average, than female lemurs. This indicates to us that sex might not be a statistically significant predictor of weight. 
 
 ```{r}
 #| label: bivariate-eda-litter
 
 ggplot(lemurs_dropna_litter, aes(x = factor(litter_size), y = weight_g)) +
   geom_boxplot() +
-  theme_minimal()
+  theme_minimal() +
+  labs(
+    title = "Lemur Weight by Litter Size", 
+    x = "Litter Size", 
+    y = "Weight (grams)"
+  )
 ```
 
-This boxplot visualizes the relationship between litter size and lemur weight. Lemurs from smaller litters (1 or 2) tend to have higher median weights and more weight variability, while those from larger litters (3 or 4) generally weigh less, possibly due to resource competition during early development. Lemurs from single births show the widest weight range, while those from litters of four have more concentrated, lower weights.
+Next, this plot visualizes the relationship between litter size and lemur weight. Lemurs from smaller litters (1 or 2) tend to have higher median weights and more weight variability, while those from larger litters (3 or 4) generally have smaller median weights. Lemurs from single births show the widest weight range, while those from litters of four have more concentrated, lower weights. This generally matches our hypothesis that lemurs from smaller litters will weigh more than lemurs from larger litters. This could possibly be explained by resource competition during early development. 
 
 ```{r}
 #| label: bivariate-eda-offspring
 
-ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring, y = weight_g)) +
-  geom_jitter(width = 0.2, alpha = 0.6) +
-  geom_smooth(method = "loess", se = TRUE, color = "blue") +
-  #geom_point() +
-  theme_minimal()
+lemurs_dropna_offspring |>
+  group_by(n_known_offspring) |>
+  summarize(mean_weight = mean(weight_g)) |>
+  ggplot(aes(x = n_known_offspring, y = mean_weight)) +
+  geom_col() +
+  theme_minimal() +
+  labs(
+    title = "Lemur Weight by Number of Known Offspring", 
+    x = "Number of Known Offspring", 
+    y = "Mean Weight (grams)"
+  ) +
+  geom_smooth(method = "lm", se = FALSE)
 ```
 
+Finally, this bar chart shows the relationship between lemur weight and the number of known offspring. Each bar represents the mean weight in grams for all the lemurs that had that number of offspring. Generally, we see a positive trend, where weight increases as the number of known offspring increases. However, there is also many missing values for greater than 20 offspring, so it is hard to definitively conclude that the same trend would hold for all lemurs. 
+
 ### Potential Interaction Effects
+
+```{r}
+#| label: interactions
+
+ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = sex)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +  
+  theme_minimal() + 
+  labs(
+    title = "Does Sex Modify the Effect of Number of Offspring on Weight?", 
+    x = "Number of Known Offspring", 
+    y = "Weight (grams)", 
+    color = "Sex"
+  )
+
+ggplot(lemurs_filtered, aes(x = litter_size, y = weight_g, color = sex)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +  
+  theme_minimal() + 
+  labs(
+    title = "Does Sex Modify the Effect of Litter Size on Weight?", 
+    x = "Litter Size", 
+    y = "Weight (grams)", 
+    color = "Sex"
+  )
+
+ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = factor(litter_size))) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +  
+  theme_minimal() + 
+  labs(
+    title = "Does Litter Size Modify the Effect of Number of Offspring on Weight?", 
+    x = "Number of Known Offspring", 
+    y = "Weight (grams)", 
+    color = "Litter Size"
+  )
+```
+
+To determine possible interaction effects, we examine the bivariate plots for each predictor and see if there are any non-parallel regression lines. It appears that litter size impacts the effect of the number of known offspring on weight, so we might explore an interaction effect between these two predictors. It does not appear that an interaction term between sex and either number of known offspring or litter size would improve the model. 
 
 ```{r}
 #| label: model
@@ -243,21 +282,4 @@ tidy(model) |>
   kable(digits = 3)
 ```
 
-```{r}
-#| label: interactions
-
-ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = sex)) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm", se = FALSE) +  
-  labs(title = "Does Sex Modify the Effect of Number of Offspring on Weight?")
-
-ggplot(lemurs_filtered, aes(x = litter_size, y = weight_g, color = sex)) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm", se = FALSE) +  
-  labs(title = "Does Sex Modify the Effect of Litter Size on Weight?")
-
-ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = factor(litter_size))) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm", se = FALSE) +  
-  labs(title = "Does Litter Size Modify the Effect of Number of Offspring on Weight?")
-```
+Running a preliminary regression model, we can see that an interaction term between litter size and number of known offspring is statistically significant at a 0.05 level. 
