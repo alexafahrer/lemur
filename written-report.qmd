@@ -65,7 +65,7 @@ Litter size and number of offspring are quantitative variables that may reveal p
 
 ## Exploratory Data Analysis
 
-### Univariate EDA
+### Response Distribution
 
 First, we will examine the distribution of the response variable: weight (`weight_g`).
 
@@ -87,6 +87,7 @@ lemur_weight_summary |>
 weight_q25 <- lemur_weight_summary$q25_weight
 weight_q75 <- lemur_weight_summary$q75_weight
 
+
 ggplot(lemurs_filtered, aes(x = weight_g)) +
   geom_histogram() +
   geom_vline(xintercept = c(as.numeric(weight_q25), as.numeric(weight_q75)), 
@@ -100,7 +101,42 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
   theme_minimal()
 ```
 
-The first step in our process is to filter the data set to select only 1 row for every lemur. There are multiple rows for a lemur if it was weighed more than once, so we chose to take the maximum weight for each lemur. After filtering, weight_g represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
+The first step in our process is to filter the data set to select only 1 row for every lemur. There are multiple rows for a lemur if it was weighed more than once, so we chose to take the maximum weight for each lemur. 
+
+After filtering, weight_g represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
+
+Weight appears to be a bimodal distribution. We hypothesize that this difference is due to sex, age category, or taxon. Male and female lemurs might form two peaks if males weigh more than females, adult lemurs could weigh more than young adult lemurs that are still growing, or some particular species of lemurs could weigh more if they are a physically bigger species.  
+
+```{r}
+#| label: weight-bimodal
+
+ggplot(lemurs_filtered, aes(x = weight_g)) +
+  geom_histogram() +
+  facet_grid(sex~.) +
+  theme_minimal() +
+  labs(
+    title = "Lemur Weight by Sex"
+  )
+
+ggplot(lemurs_filtered, aes(x = weight_g)) +
+  geom_histogram() +
+  facet_grid(age_category~.) +
+  theme_minimal() +
+  labs(
+    title = "Lemur Weight by Age Category"
+  )
+
+ggplot(lemurs_filtered, aes(x = weight_g)) +
+  geom_histogram() +
+  facet_wrap(taxon~.) +
+  theme_minimal() +
+  labs(
+    title = "Lemur Weight by Taxon"
+  )
+```
+After examining the distributions of weight and these variables, it appears that sex and age category do not cause the bimodal distribution as they also have two peaks. Taxon could explain this relationship, as it appears that there are some lemur taxons that have all very low weights. These could form the left-most peak in the weight distribution. From visiting the Duke Lemur Center, we know that there are some lemur species, such as the nocturnal species, that are extremely small, while other lemur species are larger than monkeys.
+
+### Univariate
 
 Now, we will examine the univariate EDA of the predictors.
 
