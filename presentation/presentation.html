@@ -341,136 +341,150 @@ Beta Hats: Irene Biju, Christina Zhang, Alexa Fahrer, Grace Rendino
 <section id="introduction" class="slide level2">
 <h2>Introduction</h2>
 <ul>
-<li>Subject: lemurs at the Duke Lemur Center</li>
-<li>Motivation: education &amp; conservation of lemurs</li>
-<li>Research question: How do sex, litter size, and number of known offspring predict lemur weight at the Duke Lemur Center?</li>
+<li>Subject: lemurs at the Duke Lemur Center<br>
+</li>
+<li>Motivation: education &amp; conservation of lemurs<br>
+</li>
+<li>Research question: How do sex, litter size, and number of known offspring predict lemur weight?</li>
 </ul>
 </section>
 <section id="data-set" class="slide level2">
 <h2>Data Set</h2>
+<div style="font-size: 70%;">
 <ul>
 <li>Information on all the DLC lemurs from 1966 to 2021</li>
 <li>Data includes <strong>82,609 lemurs</strong> and <strong>54 variables</strong></li>
 <li>Variables of interest: weight, sex, litter size, number of known offspring</li>
 </ul>
+</div>
+<div class="fragment">
+<div style="font-size: 40%;">
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] "taxon"                         "dlc_id"                       
- [3] "hybrid"                        "sex"                          
- [5] "name"                          "current_resident"             
- [7] "stud_book"                     "dob"                          
- [9] "birth_month"                   "estimated_dob"                
-[11] "birth_type"                    "birth_institution"            
-[13] "litter_size"                   "expected_gestation"           
-[15] "estimated_concep"              "concep_month"                 
-[17] "dam_id"                        "dam_name"                     
-[19] "dam_taxon"                     "dam_dob"                      
-[21] "dam_age_at_concep_y"           "sire_id"                      
-[23] "sire_name"                     "sire_taxon"                   
-[25] "sire_dob"                      "sire_age_at_concep_y"         
-[27] "dod"                           "age_at_death_y"               
-[29] "age_of_living_y"               "age_last_verified_y"          
-[31] "age_max_live_or_dead_y"        "n_known_offspring"            
-[33] "dob_estimated"                 "weight_g"                     
-[35] "weight_date"                   "month_of_weight"              
-[37] "age_at_wt_d"                   "age_at_wt_wk"                 
-[39] "age_at_wt_mo"                  "age_at_wt_mo_no_dec"          
-[41] "age_at_wt_y"                   "change_since_prev_wt_g"       
-[43] "days_since_prev_wt"            "avg_daily_wt_change_g"        
-[45] "days_before_death"             "r_min_dam_age_at_concep_y"    
-[47] "age_category"                  "preg_status"                  
-[49] "expected_gestation_d"          "concep_date_if_preg"          
-[51] "infant_dob_if_preg"            "days_before_inf_birth_if_preg"
-[53] "pct_preg_remain_if_preg"       "infant_lit_sz_if_preg"        </code></pre>
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 25%">
+<col style="width: 22%">
+<col style="width: 29%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">taxon</td>
+<td style="text-align: left;">dlc_id</td>
+<td style="text-align: left;">hybrid</td>
+<td style="text-align: left;">sex</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">name</td>
+<td style="text-align: left;">current_resident</td>
+<td style="text-align: left;">stud_book</td>
+<td style="text-align: left;">dob</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">birth_month</td>
+<td style="text-align: left;">estimated_dob</td>
+<td style="text-align: left;">birth_type</td>
+<td style="text-align: left;">birth_institution</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">litter_size</td>
+<td style="text-align: left;">expected_gestation</td>
+<td style="text-align: left;">estimated_concep</td>
+<td style="text-align: left;">concep_month</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dam_id</td>
+<td style="text-align: left;">dam_name</td>
+<td style="text-align: left;">dam_taxon</td>
+<td style="text-align: left;">dam_dob</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dam_age_at_concep_y</td>
+<td style="text-align: left;">sire_id</td>
+<td style="text-align: left;">sire_name</td>
+<td style="text-align: left;">sire_taxon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sire_dob</td>
+<td style="text-align: left;">sire_age_at_concep_y</td>
+<td style="text-align: left;">dod</td>
+<td style="text-align: left;">age_at_death_y</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">age_of_living_y</td>
+<td style="text-align: left;">age_last_verified_y</td>
+<td style="text-align: left;">age_max_live_or_dead_y</td>
+<td style="text-align: left;">n_known_offspring</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dob_estimated</td>
+<td style="text-align: left;">weight_g</td>
+<td style="text-align: left;">weight_date</td>
+<td style="text-align: left;">month_of_weight</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">age_at_wt_d</td>
+<td style="text-align: left;">age_at_wt_wk</td>
+<td style="text-align: left;">age_at_wt_mo</td>
+<td style="text-align: left;">age_at_wt_mo_no_dec</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age_at_wt_y</td>
+<td style="text-align: left;">change_since_prev_wt_g</td>
+<td style="text-align: left;">days_since_prev_wt</td>
+<td style="text-align: left;">avg_daily_wt_change_g</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">days_before_death</td>
+<td style="text-align: left;">r_min_dam_age_at_concep_y</td>
+<td style="text-align: left;">age_category</td>
+<td style="text-align: left;">preg_status</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">expected_gestation_d</td>
+<td style="text-align: left;">concep_date_if_preg</td>
+<td style="text-align: left;">infant_dob_if_preg</td>
+<td style="text-align: left;">days_before_inf_birth_if_preg</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pct_preg_remain_if_preg</td>
+<td style="text-align: left;">infant_lit_sz_if_preg</td>
+<td style="text-align: left;">taxon</td>
+<td style="text-align: left;">dlc_id</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </div>
 </section>
 <section id="highlights-from-eda" class="slide level2">
 <h2>Highlights from EDA</h2>
-<div>
 
-</div>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="cell quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output-display">
-<div id="fig-one" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig">
-<div aria-describedby="fig-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="presentation_files/figure-revealjs/fig-one-1.png" style="width:70.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Distribution of response variable, lemur weight in grams.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output-display">
-<div id="fig-two" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig">
-<div aria-describedby="fig-two-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="presentation_files/figure-revealjs/fig-two-1.png" style="width:70.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-two-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Distribution of predictor, lemur sex.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<img data-src="presentation_files/figure-revealjs/fig-one-1.png" id="fig-one" width="960" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;1
+</p></section>
 <section id="eda-continued" class="slide level2">
 <h2>EDA Continued</h2>
-<div>
 
-</div>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="cell quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output-display">
-<div id="fig-three" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig">
-<div aria-describedby="fig-three-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="presentation_files/figure-revealjs/fig-three-1.png" style="width:70.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-three-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Distribution of predictor, litter size.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output-display">
-<div id="fig-four" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig">
-<div aria-describedby="fig-four-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="presentation_files/figure-revealjs/fig-four-1.png" style="width:70.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-four-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Distribution of predictor, number of offspring.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="initial-results" class="slide level2">
+<img data-src="presentation_files/figure-revealjs/fig-three-1.png" id="fig-three" width="960" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;2
+</p></section>
+<section id="initial-results" class="slide level2 small">
 <h2>Initial Results</h2>
+<div style="font-size: 60%;">
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top">
 <colgroup>
-<col style="width: 44%">
-<col style="width: 13%">
-<col style="width: 14%">
-<col style="width: 14%">
+<col style="width: 34%">
+<col style="width: 10%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 9%">
+<col style="width: 10%">
 <col style="width: 11%">
 </colgroup>
 <thead>
@@ -480,6 +494,8 @@ Figure&nbsp;4: Distribution of predictor, number of offspring.
 <th style="text-align: right;">std.error</th>
 <th style="text-align: right;">statistic</th>
 <th style="text-align: right;">p.value</th>
+<th style="text-align: right;">conf.low</th>
+<th style="text-align: right;">conf.high</th>
 </tr>
 </thead>
 <tbody>
@@ -489,6 +505,8 @@ Figure&nbsp;4: Distribution of predictor, number of offspring.
 <td style="text-align: right;">179.082</td>
 <td style="text-align: right;">12.319</td>
 <td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1854.502</td>
+<td style="text-align: right;">2557.676</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sexM</td>
@@ -496,6 +514,8 @@ Figure&nbsp;4: Distribution of predictor, number of offspring.
 <td style="text-align: right;">101.504</td>
 <td style="text-align: right;">-0.017</td>
 <td style="text-align: right;">0.986</td>
+<td style="text-align: right;">-201.050</td>
+<td style="text-align: right;">197.508</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">litter_size</td>
@@ -503,6 +523,8 @@ Figure&nbsp;4: Distribution of predictor, number of offspring.
 <td style="text-align: right;">97.546</td>
 <td style="text-align: right;">-4.060</td>
 <td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-587.573</td>
+<td style="text-align: right;">-204.555</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">n_known_offspring</td>
@@ -510,6 +532,8 @@ Figure&nbsp;4: Distribution of predictor, number of offspring.
 <td style="text-align: right;">28.614</td>
 <td style="text-align: right;">4.383</td>
 <td style="text-align: right;">0.000</td>
+<td style="text-align: right;">69.250</td>
+<td style="text-align: right;">181.603</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">litter_size:n_known_offspring</td>
@@ -517,20 +541,28 @@ Figure&nbsp;4: Distribution of predictor, number of offspring.
 <td style="text-align: right;">15.489</td>
 <td style="text-align: right;">-2.204</td>
 <td style="text-align: right;">0.028</td>
+<td style="text-align: right;">-64.551</td>
+<td style="text-align: right;">-3.733</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+</div>
+<div class="fragment">
+<div>
 <ul>
-<li>Sex may not be a statistically significant predictor</li>
-<li>Litter size, number of offspring, and the interaction between these appear to be statistically significant</li>
+<li class="fragment">Sex may not be a statistically significant predictor</li>
+<li class="fragment">Litter size, number of offspring, and the interaction between these appear to be statistically significant</li>
 </ul>
+</div>
+</div>
 </section>
 <section id="next-steps" class="slide level2">
 <h2>Next Steps</h2>
 <ul>
 <li>Explore other regression options</li>
+<li>Make litter size a binary variable</li>
 </ul>
 <div class="quarto-auto-generated-content">
 <div class="footer footer-default">
