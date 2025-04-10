@@ -67,11 +67,9 @@ The dataset has information on each lemur from the Duke Lemur Center. Each indiv
 
 ### Key Variables
 
-The response variable of interest is weight. The predictor variables of interest include sex, birth type, litter size, and number of known offspring.
+The response variable of interest is weight. The predictor variables of interest include sex, litter size, and number of known offspring.
 
-Sex and birth type are categorical variables, which could help explore differences in weight between male and female lemurs and those born in the wild or those born in captivity. The sex variable takes on values F for female, M for male, and ND for not determined. Birth type includes captive-born (CB), wild-born (WB) or of unknown birth type (UNK).
-
-Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The number of known offspring takes on a wider range of values, with some lemurs having over 20 known offspring.
+Sex is a categorical variable, which could help explore differences in weight between male and female lemurs. The sex variable takes on values F for female, M for male, and ND for not determined. Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The number of known offspring takes on a wider range of values, with some lemurs having over 20 known offspring.
 
 ### Exploratory Data Analysis
 
@@ -164,16 +162,6 @@ lemurs_filtered <- lemurs_filtered |>
 This analysis examines the distribution of lemurs by sex in the dataset. The initial count shows that males (M) make up approximately 51.7% of the dataset, while females (F) constitute around 47.9%. A small proportion (0.37%) of entries are labeled as "ND" (not determined). Given the minimal representation of the "ND" category, we filter the dataset to remove "ND" for cleaner analysis. The slight male bias in the dataset could be due to natural population differences.
 
 ```{r}
-#| label: univariate-eda-birth
-
-lemurs_filtered |>
-  count(birth_type) |>
-  mutate(prop = n/sum(n))
-```
-
-This EDA examines the distribution of lemurs based on their birth type. The majority of lemurs in the dataset (93.4%) are captive-born, while only 5.6% are wild-born. A small proportion (1.0%) have an unknown birth type. The strong dominance of captive-born individuals suggests that the dataset primarily represents lemurs in managed care rather than wild populations, which makes sense in the context of the Duke Lemur Center data. Since the overwhelming majority of lemurs in the data set are captive-born, there will not be enough observations for the regression model, and we will remove birth type as a predictor going forward.
-
-```{r}
 #| label: univariate-eda-litter
 
 lemurs_dropna_litter <- lemurs_filtered |>
@@ -223,11 +211,6 @@ The histogram displays the distribution of the number of known offspring among l
 ```{r}
 #| label: bivariate-eda-sex
 
-# ggplot(lemurs_filtered, aes(x = weight_g, fill = sex)) +
-#   geom_density(alpha = 0.5) +
-#   scale_fill_manual(values = c("hotpink", "blue")) +
-#   theme_minimal()
-
 ggplot(lemurs_filtered, aes(x = sex, y = weight_g, fill = sex)) +
   geom_boxplot() +
   scale_fill_manual(values = c("hotpink", "blue")) +
@@ -259,19 +242,6 @@ Next, this plot visualizes the relationship between litter size and lemur weight
 
 ```{r}
 #| label: bivariate-eda-offspring
-
-# lemurs_dropna_offspring |>
-#   group_by(n_known_offspring) |>
-#   summarize(mean_weight = mean(weight_g)) |>
-#   ggplot(aes(x = n_known_offspring, y = mean_weight)) +
-#   geom_col() +
-#   theme_minimal() +
-#   labs(
-#     title = "Lemur Weight by Number of Known Offspring", 
-#     x = "Number of Known Offspring", 
-#     y = "Mean Weight (grams)"
-#   ) +
-#   geom_smooth(method = "lm", se = FALSE)
 
 ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring, y = weight_g)) +
   geom_point() +
