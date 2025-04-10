@@ -223,17 +223,21 @@ Finally, this scatter plot shows the relationship between lemur weight and the n
 
 To determine possible interaction effects, we examine the bivariate plots for each predictor and see if there are any non-parallel regression lines. It appears that litter size impacts the effect of the number of known offspring on weight, so we might explore an interaction effect between these two predictors. It does not appear that an interaction term between sex and either number of known offspring or litter size would improve the model.
 
+\pagebreak
+
 ## Methodology
+
+\pagebreak
 
 ## Results
 
 ```{r}
 #| label: model
 
-model <- lm(weight_g ~ sex + litter_size * n_known_offspring,
+model <- lm(weight_g ~ sex + taxon + litter_size + n_known_offspring,
             data = lemurs_filtered)
 tidy(model) |>
   kable(digits = 3)
-```
 
-Running a preliminary regression model, we can see that an interaction term between litter size and number of known offspring is statistically significant at a 0.05 level.
+glance(model)$r.squared
+```
