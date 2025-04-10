@@ -25,7 +25,7 @@ lemurs <- read_csv("data/lemur_data.csv")
 
 lemurs_filtered <- lemurs |>
   group_by(dlc_id) |>
-  filter(weight_g == max(weight_g)) |>
+  filter(weight_g == median(weight_g)) |>
   ungroup() |>
   drop_na(weight_g) |>
   mutate(birth_type = case_when(
@@ -229,7 +229,9 @@ To determine possible interaction effects, we examine the bivariate plots for ea
 
 We will be fitting a linear regression model because we are predicting the quantitative variable of weight. We will be using sex, litter size, number of offspring, and taxon as our predictors to predict average weight. After running models with interaction effects between predictor variables, we found that the interaction effects were not statistically significant enough to include in the model. 
 
-We made a few variable transformations before fitting our model. The original dataset included weights of the lemurs calculated at different times, so we decided to average the weights to get one average weight for each lemur as our response variable. We also used pregnancy status to filter out any pregnant lemurs because pregnant lemurs will likely inherently have larger weights. So, we are only going to look at non-pregnant lemurs. We additionally edited the litter size variable to be a binary variable because there were only four categories of size (1 to 4). This binary variable either has “Singleton” for a litter size of 1 and “Multiple” for a litter size greater than 1 (2,3, and 4). 
+We made a few variable transformations before fitting our model. The original dataset included weights of the lemurs calculated at different times, so we decided to take the median weights as our response variable. We also used pregnancy status to filter out any pregnant lemurs because pregnant lemurs will likely inherently have larger weights. So, we are only going to look at non-pregnant lemurs. We additionally edited the litter size variable to be a binary variable because there were only four categories of size (1 to 4). This binary variable either has “Singleton” for a litter size of 1 and “Multiple” for a litter size greater than 1 (2,3, and 4). 
+
+Our original model did not include taxon, and the $R^2$ value was 0.137. After including taxon, the value rose to 0.874. This means around 89.5% of variability in the average weight.
 
 \pagebreak
 
@@ -238,7 +240,7 @@ We made a few variable transformations before fitting our model. The original da
 ```{r}
 #| label: model
 
-model <- lm(weight_g ~ sex + taxon + litter_size + n_known_offspring,
+model <- lm(weight_g ~ sex + litter_size + n_known_offspring + taxon,
             data = lemurs_filtered)
 tidy(model) |>
   kable(digits = 3)
