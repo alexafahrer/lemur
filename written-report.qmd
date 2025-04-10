@@ -45,7 +45,9 @@ lemurs_filtered <- lemurs_filtered |>
 
 ```
 
-## Introduction
+## Introduction and Data
+
+### Introduction
 
 Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect as much data as possible and learn everything we can about lemurs in an attempt to save them from extinction. They are native only to Madagascar and their survival is extremely precarious: once lemurs are gone from Madagascar, they are gone from the wild.
 
@@ -56,8 +58,6 @@ Our research question is: How do sex, birth location (born in the wild or in cap
 Our research question is important because understanding the factors that impact lemur weight is crucial for their health and conservation. By identifying key predictors of lemur weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform practices for lemur care in captivity and the wild.
 
 We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands.
-
-## Data Set Description
 
 ### Data Set
 
@@ -73,9 +73,7 @@ Sex and birth type are categorical variables, which could help explore differenc
 
 Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The number of known offspring takes on a wider range of values, with some lemurs having over 20 known offspring.
 
-## Exploratory Data Analysis
-
-### Response Distribution
+### Exploratory Data Analysis
 
 First, we will examine the distribution of the response variable: weight (`weight_g`).
 
@@ -150,8 +148,6 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
 
 After examining the distributions of weight and these variables, it appears that sex and age category do not cause the bimodal distribution as they also have two peaks. Taxon could explain this relationship, as it appears that there are some lemur taxons that have all very low weights. These could form the left-most peak in the weight distribution. From visiting the Duke Lemur Center, we know that there are some lemur species, such as the nocturnal species, that are extremely small, while other lemur species are larger than monkeys.
 
-### Univariate
-
 Now, we will examine the univariate EDA of the predictors.
 
 ```{r}
@@ -224,8 +220,6 @@ lemurs_dropna_offspring |>
 
 The histogram displays the distribution of the number of known offspring among lemurs. The data exhibits a right-skewed distribution, with most lemurs having a relatively small number of offspring and fewer individuals producing large numbers of offspring, as it ranges from 0 to 37. The highest frequency is concentrated around 0 to 3 offspring, indicating that most lemurs have few known offspring. The frequency sharply declines as the number of offspring increases. A small number of lemurs have 10 or more known offspring, but these cases are rare. The presence of extreme values (lemurs with more than 20-30 offspring) suggests a few highly reproductive individuals.
 
-### Bivariate EDA
-
 ```{r}
 #| label: bivariate-eda-sex
 
@@ -292,46 +286,11 @@ ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring, y = weight_g)) +
 
 Finally, this scatter plot shows the relationship between lemur weight and the number of known offspring. It is hard to see a definitive trend between weight and number of known offspring. We see that many points are clustered in lower values of number of known offspring, and there are fewer points with the largest values of number of offspring. Generally, great variability exists for all values of number of offspring. Perhaps a transformation, such as a log transformation of number of known offspring, is suitable.
 
-### Potential Interaction Effects
-
-```{r}
-#| label: interactions
-
-ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = sex)) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm", se = FALSE) +  
-  theme_minimal() + 
-  labs(
-    title = "Does Sex Modify the Effect of Number of Offspring on Weight?", 
-    x = "Number of Known Offspring", 
-    y = "Weight (grams)", 
-    color = "Sex"
-  )
-
-ggplot(lemurs_filtered, aes(x = litter_size, y = weight_g, color = sex)) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm", se = FALSE) +  
-  theme_minimal() + 
-  labs(
-    title = "Does Sex Modify the Effect of Litter Size on Weight?", 
-    x = "Litter Size", 
-    y = "Weight (grams)", 
-    color = "Sex"
-  )
-
-ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g, color = factor(litter_size))) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm", se = FALSE) +  
-  theme_minimal() + 
-  labs(
-    title = "Does Litter Size Modify the Effect of Number of Offspring on Weight?", 
-    x = "Number of Known Offspring", 
-    y = "Weight (grams)", 
-    color = "Litter Size"
-  )
-```
-
 To determine possible interaction effects, we examine the bivariate plots for each predictor and see if there are any non-parallel regression lines. It appears that litter size impacts the effect of the number of known offspring on weight, so we might explore an interaction effect between these two predictors. It does not appear that an interaction term between sex and either number of known offspring or litter size would improve the model.
+
+## Methodology
+
+## Results
 
 ```{r}
 #| label: model
