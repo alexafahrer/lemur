@@ -35,14 +35,12 @@ lemurs_filtered <- lemurs |>
   ))
 
 lemurs_filtered <- lemurs_filtered |>
-  filter(preg_status == "NP")
-
-lemurs_filtered <- lemurs_filtered |>
-  mutate(litter_category = case_when(
-    litter_size == 1 ~ "Singleton",
+  filter(preg_status == "NP") |>
+  mutate(litter_size = case_when(
+    litter_size == 1 ~ "Singleton", 
     litter_size %in% c(2, 3, 4) ~ "Multiple"
-  ))
-
+    )
+  )
 ```
 
 ## Introduction and Data
@@ -53,11 +51,11 @@ Lemurs are the most threatened group of mammals on the planet, and 95% of lemur 
 
 The Duke Lemur Center (DLC) is the largest population of lemurs outside of Madagascar. By analyzing the key factors influencing lemurs' health, reproduction, and social dynamics, the Duke Lemur Center optimizes its conservation efforts. The more we understand these animals, the better we can educate people about their uniqueness, the importance of protecting them, and the ways we can all contribute to their survival.
 
-Our research question is: How do sex, birth location (born in the wild or in captivity), litter size, and number of known offspring predict lemur weight at the Duke Lemur Center?
+Our research question is: How do sex, litter size, and number of known offspring predict lemur weight at the Duke Lemur Center?
 
 Our research question is important because understanding the factors that impact lemur weight is crucial for their health and conservation. By identifying key predictors of lemur weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform practices for lemur care in captivity and the wild.
 
-We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Lemurs born in the wild may have different weight patterns compared to those born in captivity due to variations in diet, activity levels, and environmental conditions. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands.
+We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Litter size may influence weight, as lemurs from larger litters might have lower birth weights and different growth trajectories. Additionally, we anticipate that lemurs with more known offspring may exhibit weight differences, potentially due to reproductive energy demands.
 
 ### Data Set
 
@@ -111,40 +109,7 @@ The first step in our process is to filter the data set to select only 1 row for
 
 After filtering, weight_g represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
 
-Weight appears to be a bimodal distribution. We hypothesize that this difference is due to sex, age category, or taxon. Male and female lemurs might form two peaks if males weigh more than females, adult lemurs could weigh more than young adult lemurs that are still growing, or some particular species of lemurs could weigh more if they are a physically bigger species.
-
-```{r}
-#| label: weight-bimodal
-
-ggplot(lemurs_filtered, aes(x = weight_g)) +
-  geom_histogram() +
-  facet_grid(sex~.) +
-  theme_minimal() +
-  labs(
-    title = "Lemur Weight by Sex", 
-    x = "Weight (grams)"
-  )
-
-ggplot(lemurs_filtered, aes(x = weight_g)) +
-  geom_histogram() +
-  facet_grid(age_category~.) +
-  theme_minimal() +
-  labs(
-    title = "Lemur Weight by Age Category", 
-    x = "Weight (grams)"
-  )
-
-ggplot(lemurs_filtered, aes(x = weight_g)) +
-  geom_histogram() +
-  facet_wrap(taxon~.) +
-  theme_minimal() +
-  labs(
-    title = "Lemur Weight by Taxon", 
-    x = "Weight (grams)"
-  )
-```
-
-After examining the distributions of weight and these variables, it appears that sex and age category do not cause the bimodal distribution as they also have two peaks. Taxon could explain this relationship, as it appears that there are some lemur taxons that have all very low weights. These could form the left-most peak in the weight distribution. From visiting the Duke Lemur Center, we know that there are some lemur species, such as the nocturnal species, that are extremely small, while other lemur species are larger than monkeys.
+Weight appears to be a bimodal distribution. We hypothesize that this difference is due to sex, age category, or taxon. Male and female lemurs might form two peaks if males weigh more than females, adult lemurs could weigh more than young adult lemurs that are still growing, or some particular species of lemurs could weigh more if they are a physically bigger species. After examining the distributions of weight and these variables, it appears that sex and age category do not cause the bimodal distribution as they also have two peaks. Taxon could explain this relationship, as it appears that there are some lemur taxons that have all very low weights. These could form the left-most peak in the weight distribution. From visiting the Duke Lemur Center, we know that there are some lemur species, such as the nocturnal species, that are extremely small, while other lemur species are larger than monkeys.
 
 Now, we will examine the univariate EDA of the predictors.
 
