@@ -227,6 +227,10 @@ To determine possible interaction effects, we examine the bivariate plots for ea
 
 ## Methodology
 
+We will be fitting a linear regression model because we are predicting the quantitative variable of weight. We will be using sex, litter size, number of offspring, and taxon as our predictors to predict average weight. After running models with interaction effects between predictor variables, we found that the interaction effects were not statistically significant enough to include in the model. 
+
+We made a few variable transformations before fitting our model. The original dataset included weights of the lemurs calculated at different times, so we decided to average the weights to get one average weight for each lemur as our response variable. We also used pregnancy status to filter out any pregnant lemurs because pregnant lemurs will likely inherently have larger weights. So, we are only going to look at non-pregnant lemurs. We additionally edited the litter size variable to be a binary variable because there were only four categories of size (1 to 4). This binary variable either has “Singleton” for a litter size of 1 and “Multiple” for a litter size greater than 1 (2,3, and 4). 
+
 \pagebreak
 
 ## Results
