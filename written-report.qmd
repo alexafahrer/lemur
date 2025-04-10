@@ -36,6 +36,13 @@ lemurs_filtered <- lemurs |>
 
 lemurs_filtered <- lemurs_filtered |>
   filter(preg_status == "NP")
+
+lemurs_filtered <- lemurs_filtered |>
+  mutate(litter_category = case_when(
+    litter_size == 1 ~ "Singleton",
+    litter_size %in% c(2, 3, 4) ~ "Multiple"
+  ))
+
 ```
 
 ## Introduction
