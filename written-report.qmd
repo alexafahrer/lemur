@@ -16,6 +16,7 @@ editor: visual
 library(tidyverse)
 library(tidymodels)
 library(knitr)
+library(rms)
 ```
 
 ```{r}
@@ -65,9 +66,9 @@ The dataset has information on each lemur from the Duke Lemur Center. Each indiv
 
 ### Key Variables
 
-The response variable of interest is weight. The predictor variables of interest include sex, litter size, and number of known offspring.
+The response variable of interest is weight. The predictor variables of interest include sex, litter size, and number of known offspring. We will also include taxon (similar to species) in the model to account for different species of lemurs. 
 
-Sex is a categorical variable, which could help explore differences in weight between male and female lemurs. The sex variable takes on values F for female, M for male, and ND for not determined. Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal animal was born into (including the focal animal), in the data set range from 1 to 4, with some NAs. These NA values are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC. The number of known offspring takes on a wider range of values, with some lemurs having over 20 known offspring.
+Sex is a categorical variable, which could help explore differences in weight between male and female lemurs. The sex variable takes on values F for female, M for male, and ND for not determined. Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal lemur was born into (including the focal lemur), in the data set range from 1 to 4, with some NAs. We transformed this variable to be binary with two values being a litter size of 1 versus a litter size of greater than 1. The number of known offspring takes on a wider range of values, with some lemurs having over 20 known offspring.
 
 ### Exploratory Data Analysis
 
@@ -77,7 +78,7 @@ First, we will examine the distribution of the response variable: weight (`weigh
 #| label: univariate-eda-response
 
 lemur_weight_summary <- lemurs_filtered |>
-  summarize(
+  mutate(
     min_weight = min(weight_g),
     q25_weight = quantile(weight_g, 0.25),
     median_weight = median(weight_g),
@@ -85,12 +86,9 @@ lemur_weight_summary <- lemurs_filtered |>
     q75_weight = quantile(weight_g, 0.75), 
     max_weight = max(weight_g)
   )
-lemur_weight_summary |>
-  kable(digits = 3)
 
 weight_q25 <- lemur_weight_summary$q25_weight
 weight_q75 <- lemur_weight_summary$q75_weight
-
 
 ggplot(lemurs_filtered, aes(x = weight_g)) +
   geom_histogram() +
@@ -105,11 +103,11 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
   theme_minimal()
 ```
 
-The first step in our process is to filter the data set to select only 1 row for every lemur. There are multiple rows for a lemur if it was weighed more than once, so we chose to take the maximum weight for each lemur.
+The first step in our process is to filter the data set to select only 1 row for every lemur. There are multiple rows for a lemur if it was weighed more than once, so we chose to take the median weight for each lemur.
 
-After filtering, weight_g represents the maximum weight of a lemur during its time at the Duke Lemur Center. The minimum weight is 4.74 grams, the maximum weight is 10,337 grams, the mean weight is 1,673.087 grams, and the medium weight is 1,540 grams. The 25th quantile is 258 grams and the 75th quantile is 2,720 grams. After visualizing weight, it appears that the distribution of weight is right-skewed, so it would be more appropriate to use median and IQR rather than mean and range. There is one extreme outlier, representing a lemur that weights over 10,000 grams. We may need to remove this lemur from the data set if this is an influential point that will skew our regression analysis.
+After filtering, weight_g represents the median weight of a lemur during its time at the Duke Lemur Center. After visualizing weight, it appears that the distribution of weight is right-skewed and bimodal. There is one extreme outlier, representing a lemur that weights over 7,000 grams.
 
-Weight appears to be a bimodal distribution. We hypothesize that this difference is due to sex, age category, or taxon. Male and female lemurs might form two peaks if males weigh more than females, adult lemurs could weigh more than young adult lemurs that are still growing, or some particular species of lemurs could weigh more if they are a physically bigger species. After examining the distributions of weight and these variables, it appears that sex and age category do not cause the bimodal distribution as they also have two peaks. Taxon could explain this relationship, as it appears that there are some lemur taxons that have all very low weights. These could form the left-most peak in the weight distribution. From visiting the Duke Lemur Center, we know that there are some lemur species, such as the nocturnal species, that are extremely small, while other lemur species are larger than monkeys.
+Weight appears to be a bimodal distribution. We hypothesize that this difference is due to sex, age category, or taxon. Male and female lemurs might form two peaks if males weigh more than females, adult lemurs could weigh more than young adult lemurs that are still growing, or some particular species of lemurs could weigh more if they are a physically bigger species. After examining the distributions of weight and these variables, it appears that sex and age category do not cause the bimodal distribution as they also have two peaks. It is more likely that taxon explains this relationship, as it appears that there are some lemur taxons that have all very low weights. These could form the left-most peak in the weight distribution. From visiting the Duke Lemur Center, we know that there are some lemur species, such as the nocturnal species, that are extremely small, while other lemur species are larger than monkeys.
 
 Now, we will examine the univariate EDA of the predictors.
 
@@ -129,10 +127,7 @@ This analysis examines the distribution of lemurs by sex in the dataset. The ini
 ```{r}
 #| label: univariate-eda-litter
 
-lemurs_dropna_litter <- lemurs_filtered |>
-  drop_na(litter_size)
-
-ggplot(lemurs_dropna_litter, aes(x = litter_size)) +
+ggplot(lemurs_filtered, aes(x = litter_size)) +
   geom_bar() +
   labs(
     title = "Distribution of Litter Size of Lemurs", 
@@ -142,15 +137,12 @@ ggplot(lemurs_dropna_litter, aes(x = litter_size)) +
   theme_minimal()
 ```
 
-This shows the distribution of litter sizes among lemurs. The majority of lemurs have a litter size of one, as the median of this distribution is 1, followed by a smaller but still substantial number with a litter size of two. While the range of litter sizes in this data set go from 1 to 4, it is observed that litter sizes of three and four are much less common, as this is a right-skewed distribution. This suggests that single births are the norm for lemurs, while larger litters occur less frequently.
+This shows the distribution of litter sizes among lemurs. The majority of lemurs have a litter size of one (Singleton), followed by a substantial number with a litter size of 2-4 (Multiple). There are also a large number of NA values for litter size, which are for lemurs that the litter size is not verifiable, such as lemurs that were not born at DLC.
 
 ```{r}
 #| label: univariate-eda-offspring
 
-lemurs_dropna_offspring <- lemurs_filtered |>
-  drop_na(n_known_offspring)
-
-ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring)) +
+ggplot(lemurs_filtered, aes(x = n_known_offspring)) +
   geom_bar() +
   labs(
     title = "Distribution of Known Offspring of Lemurs", 
@@ -158,17 +150,6 @@ ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring)) +
     y = "Count"
   ) +
   theme_minimal()
-
-lemurs_dropna_offspring |>
-  summarize(
-    min_offspring = min(n_known_offspring),
-    q25_offspring = quantile(n_known_offspring, 0.25),
-    median_offspring = median(n_known_offspring),
-    mean_offspring = mean(n_known_offspring), 
-    q75_offspring = quantile(n_known_offspring, 0.75), 
-    max_offspring = max(n_known_offspring)
-  ) |>
-  kable(digits = 3)
 ```
 
 The histogram displays the distribution of the number of known offspring among lemurs. The data exhibits a right-skewed distribution, with most lemurs having a relatively small number of offspring and fewer individuals producing large numbers of offspring, as it ranges from 0 to 37. The highest frequency is concentrated around 0 to 3 offspring, indicating that most lemurs have few known offspring. The frequency sharply declines as the number of offspring increases. A small number of lemurs have 10 or more known offspring, but these cases are rare. The presence of extreme values (lemurs with more than 20-30 offspring) suggests a few highly reproductive individuals.
@@ -188,12 +169,12 @@ ggplot(lemurs_filtered, aes(x = sex, y = weight_g, fill = sex)) +
   )
 ```
 
-The boxplot compares male and female lemur weights, showing that the weight distribution between males and females is very similar. Females have a slightly higher median weight and greater variability. The boxes represent the interquartile range (IQR), with the whiskers extending to the typical weight range. There is only one outlier that appears above the whiskers: a female lemur with a weight of over 10,000 grams. The weights are extremely similar, which is surprising to us as this contradicts with our hypotheses about male lemurs weighing more, on average, than female lemurs. This indicates to us that sex might not be a statistically significant predictor of weight.
+The boxplot compares male and female lemur weights, showing that the weight distribution between males and females is very similar. Females have a slightly higher median weight and greater variability. The boxes represent the interquartile range (IQR), with the whiskers extending to the typical weight range. There is only one outlier that appears above the whiskers: a female lemur with a weight of over 7,000 grams. The weights are extremely similar, which is surprising to us as this contradicts with our hypotheses about male lemurs weighing more, on average, than female lemurs. This indicates to us that sex might not be a statistically significant predictor of weight.
 
 ```{r}
 #| label: bivariate-eda-litter
 
-ggplot(lemurs_dropna_litter, aes(x = factor(litter_size), y = weight_g)) +
+ggplot(lemurs_filtered, aes(x = factor(litter_size), y = weight_g)) +
   geom_boxplot() +
   theme_minimal() +
   labs(
@@ -203,12 +184,12 @@ ggplot(lemurs_dropna_litter, aes(x = factor(litter_size), y = weight_g)) +
   )
 ```
 
-Next, this plot visualizes the relationship between litter size and lemur weight. Lemurs from smaller litters (1 or 2) tend to have higher median weights and more weight variability, while those from larger litters (3 or 4) generally have smaller median weights. Lemurs from single births show the widest weight range, while those from litters of four have more concentrated, lower weights. This generally matches our hypothesis that lemurs from smaller litters will weigh more than lemurs from larger litters. This could possibly be explained by resource competition during early development.
+Next, this plot visualizes the relationship between litter size and lemur weight. Lemurs from single letters tend to have higher median weights, while those from litters with multiple lemurs generally have lower median weights. The spread and variability is similar for lemurs of both litter sizes. This generally matches our hypothesis that lemurs from smaller litters will weigh more than lemurs from larger litters. This could possibly be explained by resource competition during early development.
 
 ```{r}
 #| label: bivariate-eda-offspring
 
-ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring, y = weight_g)) +
+ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g)) +
   geom_point() +
   theme_minimal() +
   labs(
@@ -221,21 +202,23 @@ ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring, y = weight_g)) +
 
 Finally, this scatter plot shows the relationship between lemur weight and the number of known offspring. It is hard to see a definitive trend between weight and number of known offspring. We see that many points are clustered in lower values of number of known offspring, and there are fewer points with the largest values of number of offspring. Generally, great variability exists for all values of number of offspring. Perhaps a transformation, such as a log transformation of number of known offspring, is suitable.
 
-To determine possible interaction effects, we examine the bivariate plots for each predictor and see if there are any non-parallel regression lines. It appears that litter size impacts the effect of the number of known offspring on weight, so we might explore an interaction effect between these two predictors. It does not appear that an interaction term between sex and either number of known offspring or litter size would improve the model.
+To determine possible interaction effects, we examined the bivariate plots for each predictor and see if there are any non-parallel regression lines. It does not appear that an interaction term between sex, number of known offspring, or litter size would improve the model.
 
 \pagebreak
 
 ## Methodology
 
-We will be fitting a linear regression model because we are predicting the quantitative variable of weight. We will be using sex, litter size, number of offspring, and taxon as our predictors to predict average weight. After running models with interaction effects between predictor variables, we found that the interaction effects were not statistically significant enough to include in the model. 
+We will be fitting a linear regression model because we are predicting the continuous, quantitative variable of weight. We will be using sex, litter size, number of offspring, and taxon as our predictors to predict weight in grams. After running models with interaction effects between predictor variables, we found that the interaction effects were not statistically significant enough to include in the model.
 
-We made a few variable transformations before fitting our model. The original dataset included weights of the lemurs calculated at different times, so we decided to take the median weights as our response variable. We also used pregnancy status to filter out any pregnant lemurs because pregnant lemurs will likely inherently have larger weights. So, we are only going to look at non-pregnant lemurs. We additionally edited the litter size variable to be a binary variable because there were only four categories of size (1 to 4). This binary variable either has “Singleton” for a litter size of 1 and “Multiple” for a litter size greater than 1 (2,3, and 4). 
+We made a few variable transformations before fitting our model. The original dataset included weights of the lemurs calculated at different times, so we decided to take the median weights as our response variable. We also used pregnancy status to filter out any pregnant lemurs because pregnant lemurs will likely inherently have larger weights. So, we are only going to look at non-pregnant lemurs. We additionally edited the litter size variable to be a binary variable because there were only four categories of size (1 to 4). This binary variable either has “Singleton” for a litter size of 1 and “Multiple” for a litter size greater than 1 (2, 3, and 4).
 
-Our original model did not include taxon, and the $R^2$ value was 0.137. After including taxon, the value rose to 0.874. This means around 89.5% of variability in the average weight.
+Our original model did not include taxon, and the $R^2$ value was 0.137. After including taxon, the value rose to 0.895, indicating that it is important to include taxon in the model. 
 
 \pagebreak
 
 ## Results
+
+Model: using sex, litter size, number of known offspring, and taxon to predict weight in grams
 
 ```{r}
 #| label: model
@@ -244,6 +227,49 @@ model <- lm(weight_g ~ sex + litter_size + n_known_offspring + taxon,
             data = lemurs_filtered)
 tidy(model) |>
   kable(digits = 3)
+```
+
+We see that sex has a non-statistically significant p-value of 0.840, indicating that sex might not be a useful predictor of lemur weight. This does not match with our initial hypothesis that male lemurs would weigh more than females, but it does match with the EDA showing a small difference in weights between sexes. Litter size also does not have a statistically-significant p-value (0.356), while number of known offspring does (0.001). It is important to include taxon in our model to hold it constant when interpreting the other slope coefficients. 
+
+The intercept of 164.653 means that a female lemur of taxon CMED that was born into a litter of multiple lemurs and has 0 known offspring is predicted to weigh 164.653 grams. The slope coefficient for number of known offspring means that for a 1 lemur increase in the number of known offspring, the model predicts that weight will increase by 11.793 grams, on average, holding sex, litter size, and taxon constant. 
+
+Now, we can examine model assumptions and model fit statistics to evaluate our model. 
+
+```{r}
+#| label: model-assumptions
+
+model_aug <- augment(model)
+
+ggplot(model_aug, aes(x = .fitted, y = .resid)) +
+  geom_point() +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed") +
+  theme_minimal() +
+  labs(
+    title = "Residuals vs Fitted Values", 
+    x = "Fitted Values", 
+    y = "Residuals"
+  )
+
+ggplot(model_aug, aes(x = .resid)) +
+  geom_histogram() +
+  theme_minimal() +
+  labs(
+    title = "Distribution of Residuals", 
+    x = "Residuals"
+  )
+```
+
+It appears that linearity and constant variance are not satisfied, while Normality is satisfied. Linearity is not satisfied as there is a discernible pattern in the plot where the points form a fan shape Since the points are not randomly scattered around residuals = 0, linearity is violated. Constant Variance is also not satisfied as the vertical spread of the points is not approximately equal for all fitted values. There are more points above the line for lower fitted values, and more points below the line for higher fitted values. Next, it appears that Normality is satisfied as the distribution of the residuals is approximately unimodal and symmetric. The number of observations is also greater than 30. 
+
+```{r}
+#| label: fit
+
+vif(model)
 
 glance(model)$r.squared
 ```
+
+The $R^2$ of the model is 0.8954045, meaning that 89.5% of the variability in weight can be explained by the linear model with sex, litter size, number of known offspring, and taxon. This is very high, indicating that our model is a good fit for the data. 
+
+The VIF scores for all the predictors are low and all below 5, indicating that the model that does not have an issue with multicollinearity. 
+
