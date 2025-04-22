@@ -15,8 +15,9 @@ editor: visual
 
 library(tidyverse)
 library(tidymodels)
-library(knitr)
 library(rms)
+library(dplyr)
+library(kableExtra)
 ```
 
 ```{r}
@@ -29,17 +30,40 @@ lemurs_filtered <- lemurs |>
   filter(weight_g == median(weight_g)) |>
   ungroup() |>
   drop_na(weight_g) |>
-  mutate(birth_type = case_when(
-    birth_type == "CB" ~ "Captive-Born",
-    birth_type == "WB" ~ "Wild-Born",
-    birth_type == "Unk" ~ "Unknown"
-  ))
-
-lemurs_filtered <- lemurs_filtered |>
+  filter(age_category == "adult") |>
   filter(preg_status == "NP") |>
   mutate(litter_size = case_when(
     litter_size == 1 ~ "Singleton", 
-    litter_size %in% c(2, 3, 4) ~ "Multiple"
+    litter_size %in% c(2, 3, 4) ~ "Multiple", 
+    TRUE ~ "Unknown"
+    )
+  )
+```
+
+```{r}
+#| label: taxons
+
+lemurs_filtered |>
+  group_by(taxon) |>
+  dplyr::summarize(median_weight = median(weight_g)) |>
+  arrange(median_weight)
+
+small_lemurs <- lemurs_filtered |>
+  filter(taxon %in% c("MMUR", "GMOH", "LTAR", "CMED", "MZAZ", "NPYG"))
+
+medium_lemurs <- lemurs_filtered |>
+  filter(taxon %in% c("PPOT", "OGG", "HGG", "NCOU", "EMON", "ECOR", "VAR", "EUL"))
+
+large_lemurs <- lemurs_filtered |>
+  filter(taxon %in% c("ERUF", "ESAN", "EFUL", "ERUB", "EFLA", "EALB", "ECOL", "EMAC", "LCAT", "DMAD", "VVV", "VRUB", "PCOQ"))
+
+lemurs_filtered <- lemurs_filtered |>
+  mutate(
+    size = case_when(
+      taxon %in% c("MMUR", "GMOH", "LTAR", "CMED", "MZAZ", "NPYG") ~ "small",
+      taxon %in% c("PPOT", "OGG", "HGG", "NCOU", "EMON", "ECOR", "VAR", "EUL") ~ "medium", 
+      taxon %in% c("ERUF", "ESAN", "EFUL", "ERUB", "EFLA", "EALB", "ECOL", "EMAC", "LCAT", "DMAD", "VVV", "VRUB", "PCOQ") ~ "large",
+      TRUE ~ "NA"
     )
   )
 ```
@@ -92,8 +116,9 @@ weight_q75 <- lemur_weight_summary$q75_weight
 
 ggplot(lemurs_filtered, aes(x = weight_g)) +
   geom_histogram() +
-  geom_vline(xintercept = c(as.numeric(weight_q25), as.numeric(weight_q75)), 
-             color = "red", linetype = "dashed") +
+  facet_grid(size ~.) +
+  #geom_vline(xintercept = c(as.numeric(weight_q25), as.numeric(weight_q75)), 
+  #           color = "red", linetype = "dashed") +
   labs(
     title = "Distribution of Lemur Weight in Grams", 
     subtitle = "Red lines represent the 25th and 75th quantiles",
@@ -115,6 +140,7 @@ Now, we will examine the univariate EDA of the predictors.
 #| label: univariate-eda-sex
 
 lemurs_filtered |>
+  group_by(size) |>
   count(sex) |>
   mutate(prop = n/sum(n))
 
@@ -129,6 +155,7 @@ This analysis examines the distribution of lemurs by sex in the dataset. The ini
 
 ggplot(lemurs_filtered, aes(x = litter_size)) +
   geom_bar() +
+  facet_wrap(~ size) +
   labs(
     title = "Distribution of Litter Size of Lemurs", 
     x = "Litter Size", 
@@ -144,6 +171,7 @@ This shows the distribution of litter sizes among lemurs. The majority of lemurs
 
 ggplot(lemurs_filtered, aes(x = n_known_offspring)) +
   geom_bar() +
+  facet_wrap(~ size) +
   labs(
     title = "Distribution of Known Offspring of Lemurs", 
     x = "Number of Known Offspring", 
@@ -157,13 +185,35 @@ The histogram displays the distribution of the number of known offspring among l
 ```{r}
 #| label: bivariate-eda-sex
 
-ggplot(lemurs_filtered, aes(x = sex, y = weight_g, fill = sex)) +
+ggplot(small_lemurs, aes(x = sex, y = weight_g, fill = sex)) +
   geom_boxplot() +
   scale_fill_manual(values = c("hotpink", "blue")) +
   theme_minimal() +
   theme(legend.position = "none") +
   labs(
-    title = "Lemur Weight by Sex", 
+    title = "Lemur Weight by Sex for Small Lemurs", 
+    x = "Sex", 
+    y = "Weight (grams)"
+  )
+
+ggplot(medium_lemurs, aes(x = sex, y = weight_g, fill = sex)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("hotpink", "blue")) +
+  theme_minimal() +
+  theme(legend.position = "none") +
+  labs(
+    title = "Lemur Weight by Sex for Medium Lemurs", 
+    x = "Sex", 
+    y = "Weight (grams)"
+  )
+
+ggplot(large_lemurs, aes(x = sex, y = weight_g, fill = sex)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("hotpink", "blue")) +
+  theme_minimal() +
+  theme(legend.position = "none") +
+  labs(
+    title = "Lemur Weight by Sex for Large Lemurs", 
     x = "Sex", 
     y = "Weight (grams)"
   )
@@ -174,11 +224,29 @@ The boxplot compares male and female lemur weights, showing that the weight dist
 ```{r}
 #| label: bivariate-eda-litter
 
-ggplot(lemurs_filtered, aes(x = factor(litter_size), y = weight_g)) +
+ggplot(small_lemurs, aes(x = factor(litter_size), y = weight_g)) +
   geom_boxplot() +
   theme_minimal() +
   labs(
-    title = "Lemur Weight by Litter Size", 
+    title = "Lemur Weight by Litter Size for Small Lemurs", 
+    x = "Litter Size", 
+    y = "Weight (grams)"
+  )
+
+ggplot(medium_lemurs, aes(x = factor(litter_size), y = weight_g)) +
+  geom_boxplot() +
+  theme_minimal() +
+  labs(
+    title = "Lemur Weight by Litter Size for Medium Lemurs", 
+    x = "Litter Size", 
+    y = "Weight (grams)"
+  )
+
+ggplot(large_lemurs, aes(x = factor(litter_size), y = weight_g)) +
+  geom_boxplot() +
+  theme_minimal() +
+  labs(
+    title = "Lemur Weight by Litter Size for Large Lemurs", 
     x = "Litter Size", 
     y = "Weight (grams)"
   )
@@ -191,6 +259,7 @@ Next, this plot visualizes the relationship between litter size and lemur weight
 
 ggplot(lemurs_filtered, aes(x = n_known_offspring, y = weight_g)) +
   geom_point() +
+  facet_wrap(~ size) +
   theme_minimal() +
   labs(
      title = "Lemur Weight and Number of Known Offspring", 
@@ -223,13 +292,16 @@ Model: using sex, litter size, number of known offspring, and taxon to predict w
 ```{r}
 #| label: model
 
-model <- lm(weight_g ~ sex + litter_size + n_known_offspring + taxon,
+model <- lm(weight_g ~ sex + litter_size + n_known_offspring + size*sex,
             data = lemurs_filtered)
 tidy(model) |>
   kable(digits = 3)
 
 model2 <- lm(weight_g ~ sex + litter_size + n_known_offspring,
             data = lemurs_filtered)
+
+model3 <- lm(weight_g ~ sex + litter_size + n_known_offspring,
+            data = large_lemurs)
 ```
 
 We see that sex has a non-statistically significant p-value of 0.840, indicating that sex might not be a useful predictor of lemur weight. This does not match with our initial hypothesis that male lemurs would weigh more than females, but it does match with the EDA showing a small difference in weights between sexes. Litter size also does not have a statistically-significant p-value (0.356), while number of known offspring does (0.001). It is important to include taxon in our model to hold it constant when interpreting the other slope coefficients. 
