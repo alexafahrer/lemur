@@ -91,7 +91,7 @@ The dataset has information on each lemur from the Duke Lemur Center. Each indiv
 
 ### Key Variables
 
-The response variable of interest is weight. The predictor variables of interest include sex, litter size, and number of known offspring. We will also include taxon (similar to species) in the model to account for different species of lemurs. 
+The response variable of interest is weight. The predictor variables of interest include sex, litter size, and number of known offspring. We will also include taxon (similar to species) in the model to account for different species of lemurs.
 
 Sex is a categorical variable, which could help explore differences in weight between male and female lemurs. The sex variable takes on values F for female, M for male, and ND for not determined. Litter size and number of offspring are quantitative variables that may reveal patterns in growth and reproductive health. Litter size, defined as the number of infants in the litter the focal lemur was born into (including the focal lemur), in the data set range from 1 to 4, with some NAs. We transformed this variable to be binary with two values being a litter size of 1 versus a litter size of greater than 1. The number of known offspring takes on a wider range of values, with some lemurs having over 20 known offspring.
 
@@ -278,11 +278,21 @@ To determine possible interaction effects, we examined the bivariate plots for e
 
 ## Methodology
 
+We fit a linear regression model because we are predicting the continuous, quantitative variable of weight. Our final model uses \_\_\_\_\_\_ to predict weight in grams.
+
+Our initial model included sex, litter size, number of known offspring, and birth type as explanatory variables. However, due to insufficient observations across the categories of birth type, this variable was dropped from the model. Following feedback received during a peer review of our presentation, we added taxon as a variable. Although we had initially excluded taxon out of concern that it might overshadow the explanatory power of the other variables, we ultimately concluded that it was biologically and statistically necessary to include it. To incorporate taxon meaningfully, we categorized it into three groups based on size—small, medium, and large—by taking the median weight of each taxon. We then dropped observations with missing values and filtered out all pregnant lemurs to minimize confounding effects.
+
+To further explore our data, we used facet wrapping to create separate figures during our exploratory data analysis (EDA) and modeling processes. This allowed us to assess statistically significant variables and adjusted R² values, as well as to identify any additional insights. When examining the weight distribution by taxon size, we noticed numerous outliers within the large lemur group. Upon further investigation, we determined that these outliers were infant lemurs. We refined our dataset by filtering for adult-aged individuals, which resolved these anomalies and clarified the distribution.
+
+In summary, our original dataset consisted of approximately 82,000 observations. We filtered the data by taking the median weight of each lemur across its recorded lifespan at the Duke Lemur Center. We then excluded pregnant and non-adult lemurs and grouped individuals by taxon size to produce our final dataset for analysis.
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
 We will be fitting a linear regression model because we are predicting the continuous, quantitative variable of weight. We will be using sex, litter size, number of offspring, and taxon as our predictors to predict weight in grams. After running models with interaction effects between predictor variables, we found that the interaction effects were not statistically significant enough to include in the model.
 
 We made a few variable transformations before fitting our model. The original dataset included weights of the lemurs calculated at different times, so we decided to take the median weights as our response variable. We also used pregnancy status to filter out any pregnant lemurs because pregnant lemurs will likely inherently have larger weights. So, we are only going to look at non-pregnant lemurs. We additionally edited the litter size variable to be a binary variable because there were only four categories of size (1 to 4). This binary variable either has “Singleton” for a litter size of 1 and “Multiple” for a litter size greater than 1 (2, 3, and 4).
 
-Our original model did not include taxon, and the $R^2$ value was 0.137. After including taxon, the value rose to 0.895, indicating that it is important to include taxon in the model. 
+Our original model did not include taxon, and the $R^2$ value was 0.137. After including taxon, the value rose to 0.895, indicating that it is important to include taxon in the model.
 
 \pagebreak
 
@@ -305,11 +315,11 @@ model3 <- lm(weight_g ~ sex + litter_size + n_known_offspring,
             data = large_lemurs)
 ```
 
-We see that sex has a non-statistically significant p-value of 0.840, indicating that sex might not be a useful predictor of lemur weight. This does not match with our initial hypothesis that male lemurs would weigh more than females, but it does match with the EDA showing a small difference in weights between sexes. Litter size also does not have a statistically-significant p-value (0.356), while number of known offspring does (0.001). It is important to include taxon in our model to hold it constant when interpreting the other slope coefficients. 
+We see that sex has a non-statistically significant p-value of 0.840, indicating that sex might not be a useful predictor of lemur weight. This does not match with our initial hypothesis that male lemurs would weigh more than females, but it does match with the EDA showing a small difference in weights between sexes. Litter size also does not have a statistically-significant p-value (0.356), while number of known offspring does (0.001). It is important to include taxon in our model to hold it constant when interpreting the other slope coefficients.
 
-The intercept of 164.653 means that a female lemur of taxon CMED that was born into a litter of multiple lemurs and has 0 known offspring is predicted to weigh 164.653 grams. The slope coefficient for number of known offspring means that for a 1 lemur increase in the number of known offspring, the model predicts that weight will increase by 11.793 grams, on average, holding sex, litter size, and taxon constant. 
+The intercept of 164.653 means that a female lemur of taxon CMED that was born into a litter of multiple lemurs and has 0 known offspring is predicted to weigh 164.653 grams. The slope coefficient for number of known offspring means that for a 1 lemur increase in the number of known offspring, the model predicts that weight will increase by 11.793 grams, on average, holding sex, litter size, and taxon constant.
 
-Now, we can examine model assumptions and model fit statistics to evaluate our model. 
+Now, we can examine model assumptions and model fit statistics to evaluate our model.
 
 ```{r}
 #| label: model-assumptions
@@ -335,7 +345,7 @@ ggplot(model_aug, aes(x = .resid)) +
   )
 ```
 
-It appears that linearity and constant variance are not satisfied, while Normality is satisfied. Linearity is not satisfied as there is a discernible pattern in the plot where the points form a fan shape Since the points are not randomly scattered around residuals = 0, linearity is violated. Constant Variance is also not satisfied as the vertical spread of the points is not approximately equal for all fitted values. There are more points above the line for lower fitted values, and more points below the line for higher fitted values. Next, it appears that Normality is satisfied as the distribution of the residuals is approximately unimodal and symmetric. The number of observations is also greater than 30. 
+It appears that linearity and constant variance are not satisfied, while Normality is satisfied. Linearity is not satisfied as there is a discernible pattern in the plot where the points form a fan shape Since the points are not randomly scattered around residuals = 0, linearity is violated. Constant Variance is also not satisfied as the vertical spread of the points is not approximately equal for all fitted values. There are more points above the line for lower fitted values, and more points below the line for higher fitted values. Next, it appears that Normality is satisfied as the distribution of the residuals is approximately unimodal and symmetric. The number of observations is also greater than 30.
 
 ```{r}
 #| label: fit
@@ -349,10 +359,8 @@ glance(model2)$adj.r.squared
 glance(model3)$adj.r.squared
 ```
 
-The $R^2$ of the model is 0.8954045, meaning that 89.5% of the variability in weight can be explained by the linear model with sex, litter size, number of known offspring, and taxon. This is very high, indicating that our model is a good fit for the data. 
+The $R^2$ of the model is 0.8954045, meaning that 89.5% of the variability in weight can be explained by the linear model with sex, litter size, number of known offspring, and taxon. This is very high, indicating that our model is a good fit for the data.
 
-The VIF scores for all the predictors are low and all below 5, indicating that the model that does not have an issue with multicollinearity. 
+The VIF scores for all the predictors are low and all below 5, indicating that the model that does not have an issue with multicollinearity.
 
 ## Discussion and Conclusion
-
-
