@@ -60,11 +60,12 @@ large_lemurs <- lemurs_filtered |>
 lemurs_filtered <- lemurs_filtered |>
   mutate(
     size = case_when(
-      taxon %in% c("MMUR", "GMOH", "LTAR", "CMED", "MZAZ", "NPYG") ~ "small",
-      taxon %in% c("PPOT", "OGG", "HGG", "NCOU", "EMON", "ECOR", "VAR", "EUL") ~ "medium", 
-      taxon %in% c("ERUF", "ESAN", "EFUL", "ERUB", "EFLA", "EALB", "ECOL", "EMAC", "LCAT", "DMAD", "VVV", "VRUB", "PCOQ") ~ "large",
+      taxon %in% c("MMUR", "GMOH", "LTAR", "CMED", "MZAZ", "NPYG") ~ "Small",
+      taxon %in% c("PPOT", "OGG", "HGG", "NCOU", "EMON", "ECOR", "VAR", "EUL") ~ "Medium", 
+      taxon %in% c("ERUF", "ESAN", "EFUL", "ERUB", "EFLA", "EALB", "ECOL", "EMAC", "LCAT", "DMAD", "VVV", "VRUB", "PCOQ") ~ "Large",
       TRUE ~ "NA"
-    )
+    ), 
+    size = fct_relevel(size, "Small", "Medium", "Large")
   )
 ```
 
@@ -344,6 +345,8 @@ vif(model)
 glance(model)$adj.r.squared
 
 glance(model2)$adj.r.squared
+
+glance(model3)$adj.r.squared
 ```
 
 The $R^2$ of the model is 0.8954045, meaning that 89.5% of the variability in weight can be explained by the linear model with sex, litter size, number of known offspring, and taxon. This is very high, indicating that our model is a good fit for the data. 
