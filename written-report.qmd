@@ -280,7 +280,7 @@ ggplot(lemurs_dropna_offspring, aes(x = n_known_offspring, y = weight_g)) +
   geom_smooth(method = "lm", se = FALSE)
 ```
 
-Finally, this scatter plot shows the relationship between lemur weight and the number of known offspring. It is hard to see a definitive trend between weight and number of known offspring. We see that many points are clustered in lower values of number of known offspring, and there are fewer points with the largest values of number of offspring. Generally, great variability exists for all values of number of offspring. Perhaps a transformation, such as a log transformation of number of known offspring, is suitable. 
+Finally, this scatter plot shows the relationship between lemur weight and the number of known offspring. It is hard to see a definitive trend between weight and number of known offspring. We see that many points are clustered in lower values of number of known offspring, and there are fewer points with the largest values of number of offspring. Generally, great variability exists for all values of number of offspring. Perhaps a transformation, such as a log transformation of number of known offspring, is suitable.
 
 ### Potential Interaction Effects
 
