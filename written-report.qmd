@@ -89,7 +89,7 @@ This dataset was accessed through TidyTuesday, but the original data were collec
 
 ### Key Variables
 
-The response variable of interest is weight (`weight_g`). The predictor variables of interest include sex, litter size, and number of known offspring. We will also include size, a variable we created based on taxon (similar to species), in the model to account for different types of lemurs.
+The response variable of interest is weight (`weight_g`), which is measured in grams. The predictor variables of interest include sex, litter size, and number of known offspring. We will also include size, a variable we created based on taxon (similar to species), in the model to account for different types of lemurs.
 
 -   `Sex` is a categorical variable with values F for female, M for male, and ND for not determined. We filtered out the lemurs of not determined sex.
 
@@ -120,7 +120,7 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
   theme_minimal()
 ```
 
-After filtering, `weight_g` represents the median weight of a lemur during its time at the Duke Lemur Center. See Appendix for the weight distribution not faceted by size.
+After filtering, `weight_g` represents the median weight of a lemur during its time at the Duke Lemur Center. For each lemur size, the distribution of the weight appears to be slightly right skewed. See Appendix for the weight distribution not faceted by size.
 
 Now, we will examine the EDA of the predictors.
 
@@ -308,6 +308,12 @@ vif(model)
 The variance inflation factors (VIFs) for all the predictors are all below 6, ranging from approximately 1.1 to 5.8. Most of the values are between 3 and 5, which indicates moderate but acceptable multicollinearity. Since the model includes several interaction terms, some degree of correlation among the predictors is expected, but the VIF values do not suggest severe multicollinearity that would substantially affect model interpretation.
 
 ## Discussion and Conclusion
+
+In summary, after accounting for taxon-based size differences, it appears that sex, litter size, and number of known offspring significantly explain variation in lemur weight at the Duke Lemur Center. Our final model has an adjusted $R^2$ of 0.87, meaning that around 87% of variation in lemur weight could be explained by the model.
+
+Our analysis does have certain limitations. First of all, we created our size categories based on logical separations of the average weights of taxons. However, within these size categories, there is still a large amount of variation in weight, so when discussing the effect of other variables, we may not actually be "holding all else constant." Also, while we did use median weight, we did not control for age, meaning the ages of these lemurs may be different, which could have affected the analysis.
+
+In the future, we could include age as a potential factor to ensure that we are holding age constant. We could also find if there is a better partition of the data into the three size categories. In addition, we could look at other lemur centers around the world to see if the trends we noticed at the Duke Lemur Center are consistent in other locations.
 
 \pagebreak
 
