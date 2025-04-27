@@ -441,7 +441,7 @@ ggplot(small_lemurs, aes(x = factor(litter_size), y = weight_g)) +
     title = "Lemur Weight by Litter Size for Small Lemurs",
     x = "Litter Size",
     y = "Weight (grams)",
-    caption = "Figure A5: Boxplot showing the relationship between litter size and weight among small-sized lemurs."
+    caption = "Figure A5: Boxplot of relationship between litter size and weight among small lemurs."
   ) +
   theme_minimal()
 
