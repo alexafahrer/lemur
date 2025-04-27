@@ -319,79 +319,6 @@ The variance inflation factors (VIFs) for all the predictors are all below 6, ra
 ggplot(lemurs_filtered, aes(x = weight_g)) +
   geom_histogram() +
   labs(
-    title = "Distribution of Lemur Weight in Grams", 
-    x = "Weight (grams)", 
-    y = "Count"
-  ) +
-  theme_minimal()
-
-ggplot(small_lemurs, aes(x = sex, y = weight_g, fill = sex)) +
-  geom_boxplot() +
-  scale_fill_manual(values = c("pink", "lightblue")) +
-  theme_minimal() +
-  theme(legend.position = "none") +
-  labs(
-    title = "Lemur Weight by Sex for Small Lemurs", 
-    x = "Sex", 
-    y = "Weight (grams)"
-  )
-
-ggplot(medium_lemurs, aes(x = sex, y = weight_g, fill = sex)) +
-  geom_boxplot() +
-  scale_fill_manual(values = c("pink", "lightblue")) +
-  theme_minimal() +
-  theme(legend.position = "none") +
-  labs(
-    title = "Lemur Weight by Sex for Medium Lemurs", 
-    x = "Sex", 
-    y = "Weight (grams)"
-  )
-
-ggplot(large_lemurs, aes(x = sex, y = weight_g, fill = sex)) +
-  geom_boxplot() +
-  scale_fill_manual(values = c("pink", "lightblue")) +
-  theme_minimal() +
-  theme(legend.position = "none") +
-  labs(
-    title = "Lemur Weight by Sex for Large Lemurs", 
-    x = "Sex", 
-    y = "Weight (grams)"
-  )
-
-ggplot(small_lemurs, aes(x = factor(litter_size), y = weight_g)) +
-  geom_boxplot() +
-  theme_minimal() +
-  labs(
-    title = "Lemur Weight by Litter Size for Small Lemurs", 
-    x = "Litter Size", 
-    y = "Weight (grams)"
-  )
-
-ggplot(medium_lemurs, aes(x = factor(litter_size), y = weight_g)) +
-  geom_boxplot() +
-  theme_minimal() +
-  labs(
-    title = "Lemur Weight by Litter Size for Medium Lemurs", 
-    x = "Litter Size", 
-    y = "Weight (grams)"
-  )
-
-ggplot(large_lemurs, aes(x = factor(litter_size), y = weight_g)) +
-  geom_boxplot() +
-  theme_minimal() +
-  labs(
-    title = "Lemur Weight by Litter Size for Large Lemurs", 
-    x = "Litter Size", 
-    y = "Weight (grams)"
-  )
-```
-
-```{r}
-#|label: app-b
-
-ggplot(lemurs_filtered, aes(x = weight_g)) +
-  geom_histogram() +
-  labs(
     title = "Distribution of Lemur Weight in Grams",
     x = "Weight (grams)",
     y = "Count",
@@ -451,7 +378,7 @@ ggplot(medium_lemurs, aes(x = factor(litter_size), y = weight_g)) +
     title = "Lemur Weight by Litter Size for Medium Lemurs",
     x = "Litter Size",
     y = "Weight (grams)",
-    caption = "Figure A6: Boxplot showing the relationship between litter size and weight among medium-sized lemurs."
+    caption = "Figure A6: Boxplot of relationship between litter size and weight among medium lemurs."
   ) +
   theme_minimal()
 
@@ -461,7 +388,7 @@ ggplot(large_lemurs, aes(x = factor(litter_size), y = weight_g)) +
     title = "Lemur Weight by Litter Size for Large Lemurs",
     x = "Litter Size",
     y = "Weight (grams)",
-    caption = "Figure A7: Boxplot showing the relationship between litter size and weight among large-sized lemurs."
+    caption = "Figure A7: Boxplot of relationship between litter size and weight among large lemurs."
   ) +
   theme_minimal()
 
