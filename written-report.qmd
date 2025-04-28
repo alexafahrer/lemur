@@ -223,9 +223,11 @@ model <- lm(weight_g ~ sex + litter_size + n_known_offspring + size + size*sex
             + size*litter_size + size*n_known_offspring + sex*litter_size,
             data = lemurs_filtered)
 
-anova(model_1, model) |> 
-  tidy() |> 
-  kable(digits = 3)
+anova(model_1, model) |>
+  tidy() |>
+  kable(digits = 3) |>
+  kable_styling(font_size = 9, latex_options = "hold_position") |>
+  column_spec(1, width = "6cm")
 ```
 
 ## Results
