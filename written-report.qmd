@@ -19,6 +19,7 @@ library(rms)
 library(dplyr)
 library(kableExtra)
 library(knitr)
+library(patchwork)
 ```
 
 ```{r}
@@ -251,10 +252,12 @@ Now, we can examine model assumptions and model fit statistics to evaluate our m
 
 ```{r}
 #| label: model-assumptions
+#| fig-width: 10
+#| fig-height: 5
 
 model_aug <- augment(model)
 
-ggplot(model_aug, aes(x = .fitted, y = .resid)) +
+p1 <- ggplot(model_aug, aes(x = .fitted, y = .resid)) +
   geom_point() +
   geom_hline(yintercept = 0, color = "red", linetype = "dashed") +
   theme_minimal() +
@@ -264,13 +267,15 @@ ggplot(model_aug, aes(x = .fitted, y = .resid)) +
     y = "Residuals"
   )
 
-ggplot(model_aug, aes(x = .resid)) +
+p2 <- ggplot(model_aug, aes(x = .resid)) +
   geom_histogram() +
   theme_minimal() +
   labs(
     title = "Distribution of Residuals", 
     x = "Residuals"
   )
+
+p1 + p2
 ```
 
 Examination of the model diagnostics suggests that the linearity and normality assumptions are satisfied, while the constant variance assumption is somewhat violated. In the residual vs fitted values plot, we see that linearity is satisfied as there is not a discernible pattern in the plot. The points appear to be randomly scattered around residuals = 0 and there is no parabolic shape. Constant variance is violated as the vertical spread of the points is not approximately equal for all fitted values. The plot indicates some mild heteroscedasticity: the spread of the residuals increases as the fitted values increase. It seems that the residuals are much tighter for small lemurs and there is much more variation for the residuals of medium and large lemurs. However, this mild heteroscedasticity is unlikely to invalidate our results. Finally, Normality is satisfied as the distribution of the residuals is approximately unimodal and symmetric. The number of observations is also greater than 30.
