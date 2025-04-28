@@ -1,3 +1,3 @@
-# Project title
+# Learning about Lemurs
 by Beta Hats
 

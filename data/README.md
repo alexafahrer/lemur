@@ -1,7 +1,7 @@
 ## Lemurs
 
 The data comes from [Duke Lemur Center](https://lemur.duke.edu/) and was cleaned 
-by [Jesse Mostipak](https://github.com/rfordatascience/tidytuesday/issues/204).
+by [Jesse Mostipak for TidyTuesday](https://github.com/rfordatascience/tidytuesday/issues/204).
 
 > ### About Lemurs and the Duke Lemur Center
 
