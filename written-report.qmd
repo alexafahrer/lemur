@@ -272,7 +272,8 @@ p2 <- ggplot(model_aug, aes(x = .resid)) +
   theme_minimal() +
   labs(
     title = "Distribution of Residuals", 
-    x = "Residuals"
+    x = "Residuals",
+    y = "Count"
   )
 
 p1 + p2
@@ -309,7 +310,7 @@ The variance inflation factors (VIFs) for all the predictors are all below 6, ra
 
 In summary, after accounting for taxon-based size differences, it appears that sex, litter size, and number of known offspring significantly explain variation in lemur weight at the Duke Lemur Center. Our final model has an adjusted \$R\^2\$ of 0.87, meaning that around 87% of variation in lemur weight could be explained by the model. The model assumptions of linearity, normality, and independence are satisfied, but there is some mild heteroscedasticity.
 
-Our analysis does have certain limitations. First of all, we created our size categories based on logical separations of the average weights of taxons. However, within these size categories, there is still a large amount of variation in weight, so when discussing the effect of other variables, we may not actually be "holding all else constant." Also, while we filtered for adult lemurs and took out infants, we did not control for specific age. "Adult" was not defined, so this means the ages of these lemurs may be different, which could have affected the analysis (lemurs that are later in their adulthood could naturally weight more). Additionally, the constant variance assumption is violated.
+Our analysis does have certain limitations. First of all, we created our size categories based on logical separations of the average weights of taxons. However, within these size categories, there is still a large amount of variation in weight, so when discussing the effect of other variables, we may not actually be "holding all else constant." Also, while we filtered for adult lemurs and took out infants, we did not control for specific age. "Adult" was not defined, so this means the ages of these lemurs may be different, which could have affected the analysis (lemurs that are later in their adulthood could naturally weight more). Additionally, there is mild heteroscedasticity, so constant variance may not be satisfied.
 
 In the future, we could include age as a potential factor to ensure that we are holding age constant. We could also find if there is a better partition of the data into the three size categories (perhaps a more natural or scientific partitioning of the sizes). In addition, we could look at other lemur centers around the world to see if the trends we noticed at the Duke Lemur Center are consistent in other locations.
 
