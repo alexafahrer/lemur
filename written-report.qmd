@@ -78,9 +78,7 @@ lemurs_filtered <- lemurs_filtered |>
 
 Lemurs are the most threatened group of mammals on the planet, and 95% of lemur species are at risk of extinction (Duke Lemur Center). It is crucial to collect data and learn everything we can about lemurs in an attempt to save them from extinction. The Duke Lemur Center (DLC) is the largest population of lemurs outside of their native Madagascar. By analyzing the key factors influencing lemurs' health, reproduction, and social dynamics, the Duke Lemur Center works to conserve and protect lemur species. The more we understand lemurs, the better we can educate people about their uniqueness, the importance of protecting them, and how we can all contribute to their survival.
 
-Our research question is: After accounting for taxon‐based size differences, how do sex, litter size, and number of known offspring explain variation in lemur weight at the Duke Lemur Center?
-
-Our research question is important because understanding what impacts the weight of a lemur, and by how much, is crucial for their health and conservation. By identifying these key predictors of weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform practices for lemur care in captivity and the wild.
+Our research question is: After accounting for taxon‐based size differences, how do sex, litter size, and number of known offspring explain variation in lemur weight at the Duke Lemur Center? Our research question is important because understanding what impacts the weight of a lemur, and by how much, is crucial for their health and conservation. By identifying these key predictors of weight, researchers and scientists can better understand conservation strategies. This research also contributes to a broader understanding of primate physiology and can inform practices for lemur care in captivity and the wild.
 
 We expect that sex will be a significant predictor of lemur weight, with males generally being heavier than females. Litter size will significantly influence weight, as lemurs from larger litters might have lower birth weights due to resource competition with their litter mates during early development. Additionally, we anticipate that lemurs with more known offspring will weigh more due to the energy and stamina needed for higher levels of reproductivity.
 
@@ -90,23 +88,21 @@ This data set was accessed through [TidyTuesday](https://github.com/rfordatascie
 
 ### Key Variables
 
-The response variable of interest is weight (`weight_g`), which is measured in grams. The predictor variables of interest include sex, litter size, and number of known offspring. We will also include size, a variable we created based on taxon (similar to species), in the model to account for different types of lemurs.
+The response variable of interest is weight (`weight_g`) measured in grams. The predictor variables of interest include sex, litter size, and number of known offspring. We will also include size, a variable we created based on taxon (similar to species), in the model to account for different types of lemurs.
 
--   `Sex` is a categorical variable with values F for female, M for male, and ND for not determined. We filtered out the lemurs of not determined sex.
+-   `Sex` is a categorical variable with values F for female, M for male, and ND for not determined. 
 
--   `Litter size`, defined as the number of infants in the litter the focal lemur was born into (including the focal lemur), in the data set range from 1 to 4. There were also some NA values for lemurs that were not born at the DLC. We transformed this variable to be binary with two values: Singleton for a lemur having a litter size of 1, Multiple for having a litter size of greater than 1. We filtered out the lemurs of unknown litter size as this is an important predictor for our model, so we do not want missing data.
+-   `Litter size`, defined as the number of infants in the litter the focal lemur was born into (including the focal lemur), in the data set range from 1 to 4. We transformed this variable to be binary with two values: Singleton for a lemur with litter size of 1, Multiple for a litter size of greater than 1. 
 
 -   The `Number of known offspring` is a numerical variable that takes on a much wider range of values, with some lemurs having over 20 known offspring.
 
--   `Size` is a variable we created by grouping the 27 lemur taxons based on their median weight. We created three sizes: small, medium, and large. Small lemurs are lemurs of taxons that have median weights ranging from 72.0 to 490.0 grams, and there are 740 small lemurs in the data set. Medium are taxons with median weights from 758.0 to 2090.0 grams, and there are 432 medium lemurs in the data set. Large are taxons with median weights from 2200.0 to 3720.0 grams, and there are 542 large lemurs in the data set.
+-   `Size` is a variable we created by grouping the 27 lemur taxons based on their median weight. We created three sizes: small, medium, and large. Small lemurs are taxons that have median weights ranging from 72.0 to 490.0 grams, and there are 740 small lemurs. Medium are taxons with median weights from 758.0 to 2090.0 grams, and there are 432 medium lemurs. Large are taxons with median weights from 2200.0 to 3720.0 grams, and there are 542 large lemurs.
 
 To summarize the cleaning process, we dropped rows for lemurs of not determined (ND) sex, pregnant lemurs, infantile and young adult lemurs (as these were many small outliers), and lemurs of unknown litter size. We created the new size variable to account for different types of lemurs. We also filtered the data set to select only 1 row for every lemur; there are multiple rows for a lemur if it was weighed more than once, so we chose to take the median weight for each lemur. This leaves us with 1,714 lemur observations to use for analysis.
 
 ### Exploratory Data Analysis
 
-For all the exploratory data analysis, the plots are faceted by lemur size group (small, medium, large) to better understand if differences exist between sizes. Additional visualizations are included in the Appendix.
-
-First, we will examine the distribution of the response variable: weight (`weight_g`).
+For all the exploratory data analysis, the plots are faceted by lemur size group (small, medium, large) to better understand if differences exist between sizes. Additional visualizations are included in the Appendix. First, we will examine the distribution of the response variable: weight (`weight_g`).
 
 ```{r}
 #| label: eda-response
@@ -123,9 +119,7 @@ ggplot(lemurs_filtered, aes(x = weight_g)) +
   theme_minimal()
 ```
 
-After filtering, `weight_g` represents the median weight of a lemur during its time at the Duke Lemur Center. Across all size groups, the distribution is slightly right-skewed, with heavier weights being less common. See Appendix Figure A1 for the complete weight distribution, which is bimodal and also right-skewed.
-
-We next examine sex, one of the key predictors:
+After filtering, `weight_g` represents the median weight of a lemur during its time at the Duke Lemur Center. Across all size groups, the distribution is slightly right-skewed, with heavier weights being less common. See Appendix Figure A1 for the complete weight distribution, which is bimodal and also right-skewed. We next examine sex, one of the key predictors:
 
 ```{r}
 #| label: eda-sex
@@ -172,9 +166,7 @@ ggplot(lemurs_filtered, aes(x = sex, y = weight_g, fill = sex)) +
   )
 ```
 
-TMale and female weight distributions are very similar within each size group, with substantial interquartile overlap. Among medium-sized lemurs, females exhibit slightly greater variability in weight. One extreme outlier appears above the whiskers: a female lemur with a weight of over 7,000 grams. The similarity in weight between sexes is surprising, as this contradicts our hypothesis that male lemurs would be heavier, on average. This suggests that sex might not be a statistically significant predictor of weight, but we will further examine this relationship in our model. See Appendix Figures A2, A3, and A4 for three separate plots for each size group.
-
-We also explore litter size, another key variable of interest:
+Male and female weight distributions are very similar within each size group, with substantial interquartile overlap. Among medium-sized lemurs, females exhibit slightly greater variability in weight. One extreme outlier appears above the whiskers: a female lemur with a weight of over 7,000 grams. The similarity in weight between sexes is surprising, as this contradicts our hypothesis that male lemurs would be heavier, on average. This suggests that sex might not be a statistically significant predictor of weight, but we will further examine this relationship in our model. See Appendix Figures A2, A3, and A4 for three separate plots for each size group. We also explore litter size, another key variable of interest:
 
 ```{r}
 #| label: eda-litter
@@ -191,9 +183,7 @@ ggplot(lemurs_filtered, aes(x = factor(litter_size), y = weight_g)) +
   )
 ```
 
-For small and large lemurs, lemurs of single litters have a higher median weight and much less variability. For medium lemurs, lemurs of litters with multiple lemurs have a higher median weight and less variability. This generally matches our hypothesis that lemurs from smaller litters will weigh more than lemurs from larger litters. The difference by size suggests the potential need for an interaction effect between size and litter size, which we will explore in our model. See Appendix Figures A5, A6, and A7 for three separate plots for each size group, since the boxes for small lemurs are squished. Also, see Appendix Figure A8 for the distribution of litter sizes.
-
-Finally, we examine number of known offspring and its relationship with weight:
+For small and large lemurs, single litters have a higher median weight and less variability. For medium lemurs, lemurs of multiple-lemur litters have a higher median weight and less variability. This matches our hypothesis that small-litter lemurs will weigh more than large-litter lemurs. The size differences suggests a potential interaction effect, which we will explore in our model. Appendix Figures A5-A8 contain separate plots for each size and the distribution of litter sizes. Finally, we examine number of known offspring and its relationship with weight:
 
 ```{r}
 #| label: eda-offspring
@@ -218,7 +208,7 @@ We fit a linear regression model because our outcome of interest is the continuo
 
 The original predictors of interest were sex, litter size, number of known offspring, and birth type. However, there were not enough observations in each level of birth type to fit a linear regression model, so we dropped birth type as a variable from the model. We did not transform variables because distributions were appropriate for linear modeling. Next, we added taxon as a predictor after our presentation and peer reviews. We had initially excluded taxon because we were worried it would overwhelm the explanatory power of the other variables, and including taxon in any model automatically raised the adjusted $R^2$ to above 0.8, regardless of the other variables in the model. We ultimately concluded that including some measure of taxon was biologically and statistically necessary, since some taxons are small like mice and others are large like monkeys. To incorporate taxon meaningfully, we used the new `size` variable, categorizing lemur taxons into three groups (small, medium, large) based on their median weights. We created this new size variable instead of using taxon in the model because not every taxon had the same number of observations- some taxons had only 2 lemurs at the DLC, while other taxons had several hundred- which would have made the regression estimates unstable and the results less meaningful.
 
-Next, we fit several potential models and assessed whether we should add interaction effects. We did this using a drop-in-deviance test (Likelihood Ratio Test) to test the statistical significance of a subset of coefficients in the model. We used the `anova` function with an F-test since we are doing linear regression, rather than a Chi-square distribution for logistic regression. This test is the best way to identify any statistically-significant interaction effects because it directly compares the fit of a simpler model without the interaction to a more complex model with the interaction, allowing us to assess whether the additional terms significantly improve model fit. We fit our original model using sex, litter size, number of known offspring, and size as predictors, and conducted the drop-in-deviance test for every combination of interaction terms. The interactions between size and sex (p-value = 0.011), size and litter size (p-value = 0.026), and size and number of known offspring (p-value = 0.003) are all statistically significant at an $\alpha = 0.05$ significance level. The interaction between sex and litter size (p-value = 0) is statistically significant, while the interaction between sex and number of known offspring (p-value = 0.546) is not. Based on these results, in our final model, we included the statistically-significant interactions. The model with all the interaction terms also has a higher adjusted $R^2$ (0.871) than the model without the interaction terms (0.862).
+Next, we fit several potential models and assessed whether we should add interaction effects. We did this using a drop-in-deviance test (Likelihood Ratio Test) to test the statistical significance of a subset of coefficients in the model. We used the `anova` function with an F-test since we are doing linear regression, rather than a Chi-square distribution for logistic regression. This test is the best way to identify any statistically-significant interaction effects because it directly compares the fit of a simpler model without the interaction to a more complex model with the interaction, allowing us to assess whether the additional terms significantly improve model fit. We fit our original model using sex, litter size, number of known offspring, and size as predictors, and conducted the drop-in-deviance test for every combination of interaction terms. The interactions between size and sex (p-value = 0.011), size and litter size (p-value = 0.026), and size and number of known offspring (p-value = 0.003) are all statistically significant at an $\alpha = 0.05$ significance level. The interaction between sex and litter size (p-value = 0) is statistically significant, while the interaction between sex and number of known offspring (p-value = 0.546) is not. Based on these results, in our final model, we included the statistically-significant interactions. The model with all the interaction terms also has a higher adjusted $R^2$ (0.871) than the model without the interaction terms (0.862). After using the drop-in-deviance test to find significant interaction terms, we fit our model.
 
 ```{r}
 #| label: anova
@@ -237,8 +227,6 @@ anova(model_1, model) |>
   tidy() |> 
   kable(digits = 3)
 ```
-
-After using the drop-in-deviance test to find significant interaction terms, we fit our model.
 
 ## Results
 
